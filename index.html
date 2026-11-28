@@ -835,6 +835,21 @@
       color: var(--text-muted);
       text-align: center;
     }
+
+    /* ===== 레이아웃: 헤더 + KPI 6카드(5년 구독매출까지) 고정, 하단은 드래그 스크롤 ===== */
+    html, body { height: 100%; overflow: hidden; }
+    body { position: fixed; inset: 0; width: 100%; display: flex; flex-direction: column; }
+    .app-header { position: relative; flex: 0 0 auto; }
+    main.main-content { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+    main.main-content > .kpi-grid { flex: 0 0 auto; }
+    .scroll-pane {
+      flex: 1 1 auto; min-height: 0;
+      overflow-y: auto; overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      touch-action: pan-y pinch-zoom;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
   </style>
 </head>
 <body>
@@ -951,6 +966,9 @@
         <p class="kpi-desc">신호분석 소프트웨어·DB 구독</p>
       </div>
     </section>
+
+    <!-- ▼ 여기부터 아래는 드래그(스와이프) 스크롤 영역 ▼ -->
+    <div id="scroll-pane" class="scroll-pane">
 
     <!-- 3 PURE INLINE SVG ANALYTICS CHARTS -->
     <section class="charts-grid" aria-label="시각화 분석 차트">
@@ -1527,13 +1545,14 @@
       </div>
     </div>
 
-  </main>
-
   <footer class="app-footer">
     <div class="container">
       TRI-THEATER UAV &amp; ES POD INTELLIGENCE · PRODUCTION DEPLOYMENT BUILD (ZERO-CDN · STRICT NON-CN / NON-TW POLICY)
     </div>
   </footer>
+
+    </div><!-- /#scroll-pane -->
+  </main>
 
   <!-- =======================================================================
        MODAL 1: UAV DETAIL & SWAP-C MARGIN MODAL
