@@ -1,0 +1,4464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B1120" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ES Pod 인텔리전스" />
+  <meta name="description" content="남중국해·유럽·중동 비중국·비대만 운용 무인기(44종) 및 ES Pod·신호분석 구독 서비스 시장성 분석 대시보드" />
+
+  <!-- Inline SVG App Icon & Favicon (Zero External Asset Requests) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284C7'/%3E%3Cstop offset='100%25' stop-color='%231E1B4B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ccircle cx='64' cy='64' r='44' fill='none' stroke='%2338BDF8' stroke-width='4' stroke-opacity='0.6'/%3E%3Ccircle cx='64' cy='64' r='28' fill='none' stroke='%2338BDF8' stroke-width='4' stroke-opacity='0.85'/%3E%3Ccircle cx='64' cy='64' r='10' fill='%2310B981'/%3E%3Cpath d='M64 64 L98 30' stroke='%23F8FAFC' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284C7'/%3E%3Cstop offset='100%25' stop-color='%230F172A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='62' fill='none' stroke='%2338BDF8' stroke-width='5' stroke-opacity='0.6'/%3E%3Ccircle cx='90' cy='90' r='38' fill='none' stroke='%2338BDF8' stroke-width='5' stroke-opacity='0.85'/%3E%3Ccircle cx='90' cy='90' r='14' fill='%2310B981'/%3E%3Cpath d='M90 90 L138 42' stroke='%23FFFFFF' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <title>TRI-THEATER UAV &amp; ES POD MARKET INTELLIGENCE (남중국해 · 유럽 · 중동)</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & OFFLINE-SAFE DEFENSE INTELLIGENCE THEME
+       ========================================================================= */
+    :root {
+      --bg-canvas: #0B1120;
+      --bg-surface: #111827;
+      --bg-surface-alt: #162033;
+      --bg-input: #080D1A;
+      --border-subtle: #1F2937;
+      --border-strong: #334155;
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --accent-sky: #38BDF8;
+      --accent-sky-dim: rgba(56, 189, 248, 0.14);
+      --accent-emerald: #10B981;
+      --accent-emerald-dim: rgba(16, 185, 129, 0.14);
+      --accent-amber: #F59E0B;
+      --accent-amber-dim: rgba(245, 158, 11, 0.14);
+      --accent-purple: #A855F7;
+      --accent-purple-dim: rgba(168, 85, 247, 0.14);
+      --accent-rose: #F43F5E;
+      --accent-rose-dim: rgba(244, 63, 94, 0.14);
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-input); }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent-sky); }
+
+    /* =========================================================================
+       2. HEADER & STICKY NAVIGATION (SAFE-AREA READY)
+       ========================================================================= */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: calc(12px + env(safe-area-inset-top)) 0 12px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284C7, #1D4ED8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(56, 189, 248, 0.25);
+      flex-shrink: 0;
+    }
+
+    .brand-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+    }
+
+    .compliance-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-emerald-dim);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      min-height: 36px;
+    }
+
+    .btn:hover { background: var(--bg-surface-alt); color: #FFFFFF; border-color: #475569; }
+    .btn-primary { background: #0284C7; border-color: #0369A1; color: #FFFFFF; }
+    .btn-primary:hover { background: #0369A1; }
+    .btn-success { background: #059669; border-color: #047857; color: #FFFFFF; }
+    .btn-success:hover { background: #047857; }
+    .btn-danger { background: rgba(159, 18, 57, 0.35); border-color: rgba(244, 63, 94, 0.45); color: #FDA4AF; }
+    .btn-danger:hover { background: rgba(159, 18, 57, 0.6); color: #FFFFFF; }
+    .btn-spec-gen {
+      background: linear-gradient(135deg, #0369A1 0%, #4F46E5 50%, #7C3AED 100%);
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.4);
+    }
+    .btn-spec-gen:hover {
+      background: linear-gradient(135deg, #0284C7 0%, #4338CA 50%, #6D28D9 100%);
+      border-color: #BAE6FD;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.45);
+    }
+
+    /* Region Switcher Bar */
+    .region-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .region-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .region-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: var(--bg-input);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .region-pill {
+      padding: 6px 14px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .region-pill:hover { color: #FFFFFF; background: rgba(255, 255, 255, 0.05); }
+    .region-pill.active {
+      background: #0284C7;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.45);
+    }
+
+    /* =========================================================================
+       3. KPI CARDS & VISUAL ANALYTICS CHARTS
+       ========================================================================= */
+    .main-content {
+      padding: 20px 0 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 1200px) { .kpi-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .kpi-card-sam {
+      background: linear-gradient(145deg, #111827, #1A2234);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .kpi-card-saas {
+      background: linear-gradient(145deg, #111827, #18172E);
+      border-color: rgba(168, 85, 247, 0.4);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .kpi-val-row {
+      margin-top: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .kpi-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .kpi-desc {
+      font-size: 11px;
+      color: #64748B;
+      margin-top: 4px;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) { .charts-grid { grid-template-columns: 1fr; } }
+
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .chart-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chart-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--accent-sky-dim);
+      color: var(--accent-sky);
+      white-space: nowrap;
+    }
+
+    .chart-body {
+      width: 100%;
+      min-height: 185px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       4. WORKSPACE TABS & FILTER TOOLBAR
+       ========================================================================= */
+    .workspace-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 6px;
+    }
+
+    @media (max-width: 960px) { .workspace-tabs { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .workspace-tabs { grid-template-columns: 1fr; } }
+
+    .tab-btn {
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+
+    .tab-btn:hover { color: #FFFFFF; background: var(--bg-surface-alt); }
+    .tab-btn.active {
+      background: #0284C7;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);
+    }
+
+    .hidden { display: none !important; }
+
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 14px;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .view-btn.active {
+      background: #0284C7;
+      color: #FFFFFF;
+    }
+
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 1024px) { .filter-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .filter-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-control:focus { border-color: var(--accent-sky); }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* =========================================================================
+       5. DATABASE VIEWS (CARD GRID / TABLE / OEM ACCORDION)
+       ========================================================================= */
+    .uav-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    @media (max-width: 1024px) { .uav-cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 640px) { .uav-cards-grid { grid-template-columns: 1fr; } }
+
+    .uav-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .uav-card:hover {
+      border-color: var(--accent-sky);
+      transform: translateY(-2px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-scs { background: var(--accent-sky-dim); color: var(--accent-sky); border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-eu { background: rgba(129, 140, 248, 0.15); color: #A5B4FC; border: 1px solid rgba(129, 140, 248, 0.3); }
+    .badge-me { background: var(--accent-amber-dim); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-country { background: #1E293B; color: #E2E8F0; border: 1px solid #334155; }
+    .badge-male { background: var(--accent-purple-dim); color: #D8B4FE; border: 1px solid rgba(168, 85, 247, 0.3); }
+    .badge-tactical { background: rgba(14, 165, 233, 0.15); color: #7DD3FC; border: 1px solid rgba(14, 165, 233, 0.3); }
+    .badge-mini { background: #1E293B; color: #94A3B8; border: 1px solid #334155; }
+
+    .badge-fit-prime { background: var(--accent-emerald-dim); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.35); }
+    .badge-fit-viable { background: var(--accent-amber-dim); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-fit-limited { background: #1E293B; color: #94A3B8; border: 1px solid #334155; }
+
+    .spec-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 8px;
+      margin: 12px 0;
+      text-align: center;
+    }
+
+    .spec-mini-cell:nth-child(2) {
+      border-left: 1px solid var(--border-subtle);
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .spec-mini-lbl { font-size: 10px; color: var(--text-muted); display: block; }
+    .spec-mini-val { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--text-primary); }
+
+    .note-box {
+      background: rgba(8, 13, 26, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Table View */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      margin-top: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      font-weight: 700;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-strong);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    tr:hover td { background: rgba(30, 41, 59, 0.45); }
+
+    /* OEM Accordion View */
+    .oem-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    @media (max-width: 900px) { .oem-grid { grid-template-columns: 1fr; } }
+
+    .oem-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .oem-card summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .oem-item-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 10px;
+      margin-top: 8px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .oem-item-row:hover { border-color: var(--accent-sky); }
+
+    /* =========================================================================
+       6. TAB 2 & TAB 3: SIMULATOR, PORTFOLIO & SUBSCRIPTION MATRICES
+       ========================================================================= */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 18px;
+    }
+    @media (max-width: 960px) { .sim-layout { grid-template-columns: 1fr; } }
+
+    .sim-controls {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent-sky);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .sim-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 640px) { .sim-kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .sim-kpi-box {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .top6-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 640px) { .top6-grid { grid-template-columns: 1fr; } }
+
+    .top6-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .top6-item:hover { border-color: var(--accent-sky); }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 768px) { .portfolio-grid { grid-template-columns: 1fr; } }
+
+    .portfolio-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 960px) { .tier-grid { grid-template-columns: 1fr; } }
+
+    .tier-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 960px) { .arch-grid { grid-template-columns: 1fr; } }
+
+    /* =========================================================================
+       7. TAB 4: BRIEFINGS, CHECKLIST & MEMO
+       ========================================================================= */
+    .briefing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 1024px) { .briefing-grid { grid-template-columns: 1fr; } }
+
+    .bd-layout {
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .bd-layout { grid-template-columns: 1fr; } }
+
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .chk-item.done {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: rgba(16, 185, 129, 0.06);
+    }
+
+    /* =========================================================================
+       8. MODALS, SPEC GENERATOR & TOAST NOTIFICATIONS
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      margin: auto;
+    }
+
+    .spec-modal-panel {
+      max-width: 960px;
+      width: 100%;
+      border-color: rgba(56, 189, 248, 0.45);
+      background: linear-gradient(180deg, #0F172A 0%, #0B1120 100%);
+    }
+
+    .spec-controls-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.4fr 1.3fr auto;
+      gap: 10px;
+      align-items: end;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 860px) { .spec-controls-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 540px) { .spec-controls-grid { grid-template-columns: 1fr; } }
+
+    .spec-nonfunc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 900px) { .spec-nonfunc-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .spec-nonfunc-grid { grid-template-columns: 1fr; } }
+
+    .spec-pillar-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 10px;
+      font-size: 11px;
+    }
+    .spec-pillar-card.highlighted {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .spec-action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    @media (max-width: 600px) { .form-grid-2 { grid-template-columns: 1fr; } }
+
+    .toast-stack {
+      position: fixed;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      right: 18px;
+      z-index: 80;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 360px;
+      pointer-events: none;
+    }
+
+    .toast-msg {
+      padding: 12px 15px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      pointer-events: auto;
+      border: 1px solid var(--border-strong);
+      background: #1E293B;
+      color: #F8FAFC;
+    }
+    .toast-success { background: #064E3B; border-color: #10B981; color: #D1FAE5; }
+    .toast-error { background: #881337; border-color: #F43F5E; color: #FFE4E6; }
+
+    .app-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 0 28px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="toast-stack"></div>
+
+  <!-- =======================================================================
+       STICKY HEADER & 3-REGION SWITCHER
+       ======================================================================= -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand-group">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/>
+              <path d="M4 6h.01"/>
+              <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/>
+              <path d="M16.24 7.76A6 6 0 0 1 8.23 16.67"/>
+              <path d="M12 18h.01"/>
+              <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/>
+              <circle cx="12" cy="12" r="2"/>
+              <path d="m13.41 10.59 5.66-5.66"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title-row">
+              <h1 class="brand-title">TRI-THEATER UAV &amp; ES POD MARKET INTELLIGENCE</h1>
+              <span class="compliance-badge">✓ 정책 필터 적용: 중국·중국산 및 대만 기체 완전 배제</span>
+            </div>
+            <p class="brand-sub">남중국해 · 유럽 · 중동 비중국·비대만 운용 무인기(44종) 및 ES Pod · 신호분석 구독(EMSO-as-a-Service) 사업성 검토</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" class="btn btn-spec-gen" onclick="openSpecGeneratorModal()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+              <path d="m15.5 8.5 3.5-3.5"/>
+            </svg>
+            <span>🎯 고구매력 ES Pod 최적 스펙 생성</span>
+          </button>
+          <button type="button" class="btn" onclick="exportJsonBackup()">⬇ JSON 백업</button>
+          <label class="btn" style="cursor:pointer;">
+            ⬆ JSON 복원
+            <input type="file" accept=".json" style="display:none;" onchange="importJsonBackup(event)" />
+          </label>
+          <button type="button" class="btn btn-danger" onclick="openResetModal()">↺ 초기화</button>
+        </div>
+      </div>
+
+      <!-- Region Switcher Bar -->
+      <div class="region-bar">
+        <div class="region-label">
+          <span>🌐 작전 권역 필터:</span>
+          <span style="font-size:11px; color:var(--text-muted); font-weight:400;">(KPI · 차트 · DB · HW/구독 시뮬레이터 실시간 연동)</span>
+        </div>
+        <div class="region-pills" role="group" aria-label="권역 선택">
+          <button type="button" id="pill-ALL" class="region-pill active" onclick="selectGlobalRegion('ALL')">전체 3대 권역</button>
+          <button type="button" id="pill-남중국해" class="region-pill" onclick="selectGlobalRegion('남중국해')">남중국해</button>
+          <button type="button" id="pill-유럽" class="region-pill" onclick="selectGlobalRegion('유럽')">유럽</button>
+          <button type="button" id="pill-중동" class="region-pill" onclick="selectGlobalRegion('중동')">중동</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       MAIN WORKSPACE
+       ======================================================================= -->
+  <main class="container main-content">
+
+    <!-- 6 DYNAMIC KPI CARDS -->
+    <section class="kpi-grid" aria-label="핵심 시장 지표">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>운용 국가 수</span>
+          <span style="color:var(--accent-sky);">FLAG</span>
+        </div>
+        <div class="kpi-val-row">
+          <span class="kpi-num" id="kpi-countries">0개국</span>
+          <span class="kpi-sub" style="color:var(--accent-sky);" id="kpi-region-tag">전체 3대 권역</span>
+        </div>
+        <p class="kpi-desc">중국·대만 완전 제외 우호/작전국</p>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>분석 플랫폼 수</span>
+          <span style="color:#818CF8;">UAV</span>
+        </div>
+        <div class="kpi-val-row">
+          <span class="kpi-num" id="kpi-models">0종</span>
+          <span class="kpi-sub" style="color:#A5B4FC;" id="kpi-oems">0개 OEM</span>
+        </div>
+        <p class="kpi-desc">실전 운용 및 도입 확정 기종</p>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>추정 보유대수</span>
+          <span style="color:var(--accent-purple);">FLEET</span>
+        </div>
+        <div class="kpi-val-row">
+          <span class="kpi-num" style="color:#D8B4FE;" id="kpi-fleet">0기</span>
+          <span class="kpi-sub" style="color:#C084FC;" id="kpi-male-pct">MALE 0%</span>
+        </div>
+        <p class="kpi-desc">선택 권역 내 총 운용 기체 규모</p>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span>개조적합 기종 수</span>
+          <span style="color:var(--accent-emerald);">FIT</span>
+        </div>
+        <div class="kpi-val-row">
+          <span class="kpi-num" style="color:var(--accent-emerald);" id="kpi-fit-models">0종</span>
+          <span class="kpi-sub" style="color:#6EE7B7;" id="kpi-fit-units">유효 0기</span>
+        </div>
+        <p class="kpi-desc">최상/양호 ES Pod 탑재 적합</p>
+      </div>
+
+      <div class="kpi-card kpi-card-sam">
+        <div class="kpi-top">
+          <span style="color:#FCD34D;">예상 유효시장 (SAM)</span>
+          <span style="color:var(--accent-amber);">HW SAM</span>
+        </div>
+        <div class="kpi-val-row">
+          <span class="kpi-num" style="color:var(--accent-amber);" id="kpi-sam">$0.0M</span>
+          <span class="kpi-sub" style="color:#FDE68A;" id="kpi-som">SOM $0.0M</span>
+        </div>
+        <p class="kpi-desc">SWaP-C 포드 하드웨어 접근시장</p>
+      </div>
+
+      <div class="kpi-card kpi-card-saas">
+        <div class="kpi-top">
+          <span style="color:#E9D5FF;">5년 누적 구독매출 (SOM)</span>
+          <span style="color:var(--accent-purple);">ARR/5Y</span>
+        </div>
+        <div class="kpi-val-row">
+          <span class="kpi-num" style="color:#E879F9;" id="kpi-sub-5y">$0.0M</span>
+          <span class="kpi-sub" style="color:#D8B4FE;" id="kpi-sub-arr">연 $0.0M</span>
+        </div>
+        <p class="kpi-desc">신호분석 소프트웨어·DB 반복수익</p>
+      </div>
+    </section>
+
+    <!-- 3 OFFLINE PURE SVG ANALYTICS CHARTS -->
+    <section class="charts-grid" aria-label="시각화 분석 차트">
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">권역 / 국가별 운용 플랫폼 분포 바 차트</h2>
+            <p class="chart-sub">선택 권역 내 국가별 비중국·비대만 기종 수 (상위 국가)</p>
+          </div>
+          <span class="chart-tag" id="chart-country-tag">3대 권역 통합</span>
+        </div>
+        <div class="chart-body" id="chart-country-svg"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">크기 · 체급별 비중 도넛 차트</h2>
+            <p class="chart-sub">MALE급 / 중형·전술급 / 소형·미니급 비율</p>
+          </div>
+          <span class="chart-tag">기종 기준</span>
+        </div>
+        <div class="chart-body" id="chart-class-svg"></div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2 class="chart-title">ES Pod 개조적합도 분포 차트</h2>
+            <p class="chart-sub">최상(Prime) / 양호(Viable) / 제한적 비율</p>
+          </div>
+          <span class="chart-tag">적합성 평가</span>
+        </div>
+        <div class="chart-body" id="chart-fit-svg"></div>
+      </div>
+    </section>
+
+    <!-- 4 WORKSPACE TABS -->
+    <nav class="workspace-tabs" role="tablist">
+      <button type="button" id="tab-btn-1" class="tab-btn active" onclick="switchTab(1)">
+        <span>📋 1. 무인기 데이터베이스</span>
+      </button>
+      <button type="button" id="tab-btn-2" class="tab-btn" onclick="switchTab(2)">
+        <span>🎛️ 2. ES Pod 개조장착 &amp; 시장성 시뮬레이터</span>
+      </button>
+      <button type="button" id="tab-btn-3" class="tab-btn" onclick="switchTab(3)">
+        <span>📡 3. 신호분석 역량 구독 서비스</span>
+      </button>
+      <button type="button" id="tab-btn-4" class="tab-btn" onclick="switchTab(4)">
+        <span>🛡️ 4. 권역별 작전 브리핑 &amp; BD 체크리스트</span>
+      </button>
+    </nav>
+
+    <!-- =====================================================================
+         TAB 1: 무인기 데이터베이스
+         ===================================================================== -->
+    <div id="tab-panel-1">
+      <div class="panel-box">
+        <div class="toolbar-top">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <h2 style="font-size:14px; font-weight:800; color:#FFFFFF;">비중국·비대만 운용 무인기 통합 데이터베이스</h2>
+            <span class="badge badge-scs" id="db-count-badge">0건 표시</span>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div class="view-switcher">
+              <button type="button" id="view-btn-card" class="view-btn active" onclick="setViewMode('card')">카드 그리드</button>
+              <button type="button" id="view-btn-table" class="view-btn" onclick="setViewMode('table')">상세 비교 테이블</button>
+              <button type="button" id="view-btn-oem" class="view-btn" onclick="setViewMode('oem')">제조사별 묶음 뷰</button>
+            </div>
+            <button type="button" class="btn btn-success" onclick="openEditModal()">+ 신규 무인기 추가</button>
+          </div>
+        </div>
+
+        <!-- 6 Filter Dropdowns -->
+        <div class="filter-grid">
+          <div>
+            <label class="field-label" for="filter-region">권역 구분</label>
+            <select id="filter-region" class="form-control" onchange="onFilterRegionSelect()">
+              <option value="ALL">전체 3대 권역</option>
+              <option value="남중국해">남중국해</option>
+              <option value="유럽">유럽</option>
+              <option value="중동">중동</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="filter-country">운용 국가</label>
+            <select id="filter-country" class="form-control" onchange="renderDatabase()">
+              <option value="ALL">전체 국가</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="filter-class">크기 · 체급</label>
+            <select id="filter-class" class="form-control" onchange="renderDatabase()">
+              <option value="ALL">전체 체급</option>
+              <option value="MALE급">MALE급 (중고도 장기체공)</option>
+              <option value="중형·전술급">중형·전술급 (Tactical/Medium)</option>
+              <option value="소형·미니급">소형·미니급 (Small/Mini)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="filter-oem">제조사</label>
+            <select id="filter-oem" class="form-control" onchange="renderDatabase()">
+              <option value="ALL">전체 제조사</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="filter-fit">개조적합도</label>
+            <select id="filter-fit" class="form-control" onchange="renderDatabase()">
+              <option value="ALL">전체 적합도</option>
+              <option value="최상">최상 (Prime Target)</option>
+              <option value="양호">양호 (Viable Retrofit)</option>
+              <option value="제한적">제한적 (Limited)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="field-label" for="sort-by">정렬 기준</label>
+            <select id="sort-by" class="form-control" onchange="renderDatabase()">
+              <option value="fit-desc">개조적합도 높은 순</option>
+              <option value="payload-desc">최대 탑재중량 순 (kg)</option>
+              <option value="fleet-desc">추정 보유대수 순 (기)</option>
+              <option value="model-asc">기체명 오름차순</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Keyword Search -->
+        <div class="search-row">
+          <input type="text" id="search-input" class="form-control" oninput="renderDatabase()" placeholder="기종명(예: Bayraktar TB2, Akıncı, Hermes 900, MQ-9B, Falco Xplorer, Reach-S), 제조사, 센서 또는 개조 포인트 검색..." />
+          <button type="button" class="btn" style="white-space:nowrap;" onclick="resetAllFilters()">필터 초기화</button>
+        </div>
+      </div>
+
+      <!-- Dynamic Database Render Target -->
+      <div id="db-render-target"></div>
+    </div>
+
+    <!-- =====================================================================
+         TAB 2: ES POD 개조장착 & 시장성 시뮬레이터
+         ===================================================================== -->
+    <div id="tab-panel-2" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
+
+      <!-- 2-1. Interactive SWaP-C & Subscription Bundle Simulator -->
+      <div class="panel-box" style="border-color:rgba(56, 189, 248, 0.35);">
+        <div class="toolbar-top">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-scs">SWaP-C &amp; COMBINED LTV SIMULATOR</span>
+              <h2 style="font-size:15px; font-weight:800; color:#FFFFFF;">ES Pod 하드웨어 제원 + 신호분석 구독 결합 시장성(TAM / SAM / SOM / 5년 LTV) 시뮬레이터</h2>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">목표 포드 중량(5–80kg), 소비전력(50–800W), 주파수 대역, 하드웨어 단가($0.4M–$3.5M), ITAR-Free 여부 및 신호분석 구독 채택률·연간 구독료를 조정하여 호환 플랫폼과 시장 규모를 실시간 산출합니다.</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button type="button" class="btn btn-spec-gen" onclick="openSpecGeneratorModal()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+              </svg>
+              <span>🎯 고구매력 ES Pod 최적 스펙 생성</span>
+            </button>
+            <button type="button" class="btn" onclick="resetSimulator()">기본 제원 복원</button>
+          </div>
+        </div>
+
+        <div class="sim-layout">
+          <!-- Sliders -->
+          <div class="sim-controls">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span style="font-weight:600; color:var(--text-secondary);">1. 목표 ES Pod 중량 (Weight)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; color:var(--accent-sky);"><span id="sim-weight-val">28</span> kg</span>
+              </div>
+              <input type="range" id="sim-weight" min="5" max="80" step="1" value="28" oninput="runSimulator()" />
+              <div style="display:flex; justify-content:space-between; font-size:10px; color:#64748B;">
+                <span>5kg (초경량 모듈)</span><span>28kg (표준 전술형)</span><span>80kg (대형 MALE용)</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span style="font-weight:600; color:var(--text-secondary);">2. 최대 소비 전력 (Power Draw)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; color:var(--accent-sky);"><span id="sim-power-val">320</span> W</span>
+              </div>
+              <input type="range" id="sim-power" min="50" max="800" step="10" value="320" oninput="runSimulator()" />
+              <div style="display:flex; justify-content:space-between; font-size:10px; color:#64748B;">
+                <span>50W</span><span>320W</span><span>800W</span>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="sim-freq">3. 주파수 커버리지 (Frequency Band)</label>
+              <select id="sim-freq" class="form-control" onchange="runSimulator()">
+                <option value="2-18GHz">2 ~ 18 GHz (X/S/C/Ku 밴드 해상·지대공 레이더 중심)</option>
+                <option value="0.5-40GHz">0.5 ~ 40 GHz (광대역 COMINT + 밀리미터파 ELINT 통합)</option>
+              </select>
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span style="font-weight:600; color:var(--text-secondary);">4. 하드웨어 목표 납품단가 (HW Unit Price)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; color:var(--accent-amber);">$<span id="sim-price-val">1.5</span>M</span>
+              </div>
+              <input type="range" id="sim-price" min="0.4" max="3.5" step="0.1" value="1.5" oninput="runSimulator()" />
+              <div style="display:flex; justify-content:space-between; font-size:10px; color:#64748B;">
+                <span>$0.4M</span><span>$1.5M</span><span>$3.5M</span>
+              </div>
+            </div>
+
+            <div style="padding-top:10px; border-top:1px solid var(--border-subtle);">
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span style="font-weight:600; color:#E9D5FF;">5. 신호분석 구독 채택률 (Attach Rate)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; color:#E879F9;"><span id="sim-sub-rate-val">75</span>%</span>
+              </div>
+              <input type="range" id="sim-sub-rate" min="20" max="100" step="5" value="75" oninput="runSimulator()" />
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span style="font-weight:600; color:#E9D5FF;">6. 플랫폼당 연간 구독료 (Annual ARPU)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; color:#E879F9;">$<span id="sim-sub-fee-val">180</span>K / 년</span>
+              </div>
+              <input type="range" id="sim-sub-fee" min="80" max="450" step="10" value="180" oninput="runSimulator()" />
+              <div style="display:flex; justify-content:space-between; font-size:10px; color:#64748B;">
+                <span>$80K (Essential)</span><span>$180K (Pro AI)</span><span>$450K (Enterprise)</span>
+              </div>
+            </div>
+
+            <label style="display:flex; align-items:center; gap:9px; background:var(--bg-surface); border:1px solid var(--border-strong); border-radius:8px; padding:10px; cursor:pointer; font-size:12px;">
+              <input type="checkbox" id="sim-itar" checked onchange="runSimulator()" style="width:16px; height:16px; accent-color:var(--accent-emerald);" />
+              <span><strong>ITAR-Free 인증 적용</strong> (비미국산 RF·FPGA 소자 구성으로 중동·아세안 수출통제 회피)</span>
+            </label>
+          </div>
+
+          <!-- Outputs -->
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="sim-kpi-grid">
+              <div class="sim-kpi-box">
+                <span style="font-size:11px; color:var(--text-muted); display:block;">SWaP-C 호환 플랫폼</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:#FFFFFF; display:block; margin-top:4px;" id="sim-out-compat">0종 / 0기</span>
+                <span style="font-size:10px; color:var(--accent-sky);" id="sim-out-scope">전체 권역</span>
+              </div>
+              <div class="sim-kpi-box">
+                <span style="font-size:11px; color:var(--text-muted); display:block;">HW 전체시장 (TAM)</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:#CBD5E1; display:block; margin-top:4px;" id="sim-out-tam">$0.0M</span>
+                <span style="font-size:10px; color:#64748B;">100% 개조 가정</span>
+              </div>
+              <div class="sim-kpi-box" style="border-color:rgba(245, 158, 11, 0.4);">
+                <span style="font-size:11px; color:#FCD34D; display:block;">HW 유효시장 (SAM)</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:var(--accent-amber); display:block; margin-top:4px;" id="sim-out-sam">$0.0M</span>
+                <span style="font-size:10px; color:var(--text-muted);">적합도·규제 반영</span>
+              </div>
+              <div class="sim-kpi-box" style="border-color:rgba(16, 185, 129, 0.4);">
+                <span style="font-size:11px; color:#6EE7B7; display:block;">HW 목표수주 (SOM)</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:var(--accent-emerald); display:block; margin-top:4px;" id="sim-out-som">$0.0M</span>
+                <span style="font-size:10px; color:var(--text-muted);" id="sim-out-som-units">목표 점유 30%</span>
+              </div>
+              <div class="sim-kpi-box" style="border-color:rgba(168, 85, 247, 0.45);">
+                <span style="font-size:11px; color:#E9D5FF; display:block;">5년 누적 구독 SOM</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:#E879F9; display:block; margin-top:4px;" id="sim-out-sub5y">$0.0M</span>
+                <span style="font-size:10px; color:var(--text-muted);" id="sim-out-arr">연간 ARR $0.0M</span>
+              </div>
+              <div class="sim-kpi-box" style="border-color:rgba(56, 189, 248, 0.45); background:linear-gradient(145deg,#080D1A,#131D36);">
+                <span style="font-size:11px; color:#7DD3FC; display:block;">5년 통합 LTV (HW+구독)</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:var(--accent-sky); display:block; margin-top:4px;" id="sim-out-ltv">$0.0M</span>
+                <span style="font-size:10px; color:#6EE7B7;" id="sim-out-ltv-ratio">구독 비중 0%</span>
+              </div>
+            </div>
+
+            <!-- Regional Revenue Split Inline SVG -->
+            <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:12px; font-weight:700; color:#FFFFFF;">📊 3대 권역별 통합 SAM (HW + 5년 구독) 비중 분석</span>
+                <span style="font-size:11px; font-family:var(--font-mono); color:var(--text-muted);">남중국해 · 유럽 · 중동</span>
+              </div>
+              <div id="sim-region-svg"></div>
+            </div>
+
+            <!-- Top 6 Target Platforms -->
+            <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:12px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:12px; font-weight:700; color:#FFFFFF;">🎯 최우선 개조장착 및 구독 결합 타겟 플랫폼 Top 6</span>
+                <span style="font-size:11px; color:var(--text-muted);">클릭 시 상세 제원 모달 열기</span>
+              </div>
+              <div class="top6-grid" id="sim-top6-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-2. Two-Track Product Portfolio Proposal -->
+      <div class="panel-box">
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:15px; font-weight:800; color:#FFFFFF;">투트랙(Two-Track) ES Pod 제품 라인업 개발 제안</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Type-L 경량 전술형과 Type-M 고성능 MALE형을 구분하여 소형·전술기부터 대형 MALE기까지 포괄하는 모듈형 포드 전략</p>
+        </div>
+        <div class="portfolio-grid">
+          <div class="portfolio-card" style="border-color:rgba(56, 189, 248, 0.4);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:14px; font-weight:800; color:var(--accent-sky);">Type-L: 경량 전술형 ES Pod (12 ~ 18 kg)</span>
+              <span class="badge badge-scs">대량 볼륨 시장</span>
+            </div>
+            <ul style="font-size:12px; color:var(--text-secondary); padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+              <li><strong>목표 제원:</strong> 중량 15kg 내외 / 소비전력 140~220W (공랭식) / 주파수 2~18GHz (X/S/C/Ku 밴드)</li>
+              <li><strong>핵심 설계:</strong> 28V DC 독립 배터리 보조팩 및 전용 C-band 전술 다운링크 내장 → 기체 항전 소프트웨어 개조 없는 <strong>Plug &amp; Play 외장 장착</strong></li>
+              <li><strong>주력 타겟 기종:</strong> Bayraktar TB2, Hermes 450, Karayel-SU, Aerostar TUAV, Watchkeeper WK450, Integrator RQ-21A, PD-2</li>
+            </ul>
+          </div>
+
+          <div class="portfolio-card" style="border-color:rgba(168, 85, 247, 0.4);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span style="font-size:14px; font-weight:800; color:#D8B4FE;">Type-M: 고성능 MALE형 ES/ELINT Pod (35 ~ 55 kg)</span>
+              <span class="badge badge-male">고부가가치 전략형</span>
+            </div>
+            <ul style="font-size:12px; color:var(--text-secondary); padding-left:18px; display:flex; flex-direction:column; gap:6px;">
+              <li><strong>목표 제원:</strong> 중량 45kg 내외 / 소비전력 450~650W / 광대역 0.5~40GHz (V/UHF COMINT + 밀리미터파 ELINT 통합)</li>
+              <li><strong>핵심 설계:</strong> 간섭계 기반 정밀 방향탐지(DF &lt; 1.5° RMS), 다중기체 TDOA 정밀 위치산출, STANAG 4586/7085 표준 데이터링크 연동</li>
+              <li><strong>주력 타겟 기종:</strong> Bayraktar Akıncı, TAI Anka-S, Hermes 900, Heron 1/TP, Reach-S, Falco Xplorer, MQ-9A/B, Eurodrone</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-3. OEM Interface Difficulty & Partnership Matrix (Non-China, Non-Taiwan) -->
+      <div class="panel-box">
+        <div style="margin-bottom:12px;">
+          <h3 style="font-size:15px; font-weight:800; color:#FFFFFF;">원제조사(OEM)별 인터페이스 연동 난이도 및 파트너십 모델 매트릭스</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">Baykar/TAI, IAI/Elbit, GA-ASI/Insitu, Airbus/Leonardo 및 권역 로컬 통합업체별 연동 특성과 최적 사업화 모델</p>
+        </div>
+        <div class="table-wrap" style="margin-top:0;">
+          <table>
+            <thead>
+              <tr>
+                <th>원제조사 (OEM) 그룹</th>
+                <th>주력 플랫폼</th>
+                <th>연동 난이도</th>
+                <th>물리 · 전기 인터페이스 특성</th>
+                <th>권장 파트너십 · 사업화 모델</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:700; color:var(--accent-sky); background:var(--bg-input);">Baykar / TAI<br/><span style="font-weight:400; color:var(--text-muted); font-size:11px;">(튀르키예 OEM)</span></td>
+                <td>Bayraktar TB2, Akıncı, Anka-S</td>
+                <td><span class="badge badge-fit-prime">낮음 (개방적)</span></td>
+                <td>STANAG 4586 표준 GCS 및 주익 다중 파일런(MIL-STD-1760) 지원. 외부 페이로드 통합 유연성 최상</td>
+                <td><strong>[OEM 공동마케팅 (Co-Marketing)]</strong><br/>Baykar·TAI와 수출 패키지 MOU 체결 후 동남아·중동·동유럽 제안서에 옵션 등재</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#A5B4FC; background:var(--bg-input);">IAI / Elbit Systems<br/><span style="font-weight:400; color:var(--text-muted); font-size:11px;">(이스라엘 OEM)</span></td>
+                <td>Hermes 900, Hermes 450, Heron 1, Heron TP</td>
+                <td><span class="badge badge-fit-viable">중간 (자사 EW 경합)</span></td>
+                <td>기골·전원 여유 우수하나 원제조사 자사 전자전(Elisra 등)과 품목 중복 시 항전 통합 비협조 가능</td>
+                <td><strong>[B2G 정부 직접 개조 (Standalone)]</strong><br/>기보유국(필리핀·독일·그리스 등) 국방부 대상 독립 전원·전용 링크형 외장 Pod 직접 공급</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#7DD3FC; background:var(--bg-input);">GA-ASI / Insitu<br/><span style="font-weight:400; color:var(--text-muted); font-size:11px;">(미국 OEM)</span></td>
+                <td>MQ-9A/B, Protector RG1, ScanEagle, RQ-21A</td>
+                <td><span class="badge badge-fit-limited">높음 (감항/FMS)</span></td>
+                <td>OMS(Open Mission Systems) 아키텍처 지원하나 미 국방부 감항인증 및 FMS 수출통제 절차 엄격</td>
+                <td><strong>[FCT 시험평가 / 초소형 모듈 협력]</strong><br/>미 국방부 해외비교성능시험(FCT) 트랙 및 ScanEagle용 초경량 ESM 모듈 공동 시험</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#D8B4FE; background:var(--bg-input);">Airbus / Leonardo<br/><span style="font-weight:400; color:var(--text-muted); font-size:11px;">(유럽 OEM)</span></td>
+                <td>Eurodrone, SIRTAP, Falco Xplorer</td>
+                <td><span class="badge badge-fit-viable">중간 (역내 표준)</span></td>
+                <td>유럽 방위표준 및 NATO 데이터링크 규격 준수. 모듈형 페이로드 베이 탑재 공간 확보</td>
+                <td><strong>[유럽 체계업체 컨소시엄 / 서브시스템]</strong><br/>Leonardo(Falco Xplorer)·Airbus(SIRTAP) 수출 기체에 RF 수신·신호처리 코어모듈 납품</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#6EE7B7; background:var(--bg-input);">권역 · 로컬 통합업체<br/><span style="font-weight:400; color:var(--text-muted); font-size:11px;">(EDGE, Intra, PT DI, Schiebel, Ukrspecsystems, Viettel)</span></td>
+                <td>Reach-S, Karayel-SU, Wulung, S-100, PD-2, HS-6L</td>
+                <td><span class="badge badge-fit-prime">낮음 (현지화 수요)</span></td>
+                <td>자국·지역 플랫폼으로서 임무장비 통합 자유도가 높고 핵심 전자전 센서 국산화·기술이전 수요 강함</td>
+                <td><strong>[합작(JV) 및 CKD 현지 조립 공급]</strong><br/>UAE EDGE·사우디 Intra·인니 PT DI와 핵심 수신보드 공급 및 포드 외장 현지 조립</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         TAB 3: 신호분석 역량 구독 서비스 (EMSO-as-a-Service)
+         ===================================================================== -->
+    <div id="tab-panel-3" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
+
+      <!-- 3-1. 3-Tier Subscription Matrix -->
+      <div class="panel-box" style="border-color:rgba(168, 85, 247, 0.4);">
+        <div class="toolbar-top">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-male">EMSO-AS-A-SERVICE · 3-TIER SUBSCRIPTION</span>
+              <h2 style="font-size:15px; font-weight:800; color:#FFFFFF;">신호분석 역량 구독 서비스 티어 매트릭스 (Essential / Pro AI / Enterprise)</h2>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">ES Pod 하드웨어 도입 이후 위협 EOB 데이터베이스 갱신, AI 기반 LPI/SEI 신호식별 모델 OTA, 주권형 전구 EMSO 융합 역량을 구독형으로 제공합니다.</p>
+          </div>
+          <span class="badge badge-fit-prime">구독 매출총이익률 ~78%</span>
+        </div>
+
+        <div class="tier-grid">
+          <!-- Tier 1: Essential -->
+          <article class="tier-card" style="border-color:rgba(56, 189, 248, 0.35);">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="badge badge-scs">TIER 1 · ESSENTIAL</span>
+                <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">월간 위협 DB 패치</span>
+              </div>
+              <h3 style="font-size:16px; font-weight:800; color:#FFFFFF;">위협 라이브러리 &amp; EOB 구독</h3>
+              <div style="margin:10px 0; padding:10px; background:var(--bg-surface); border-radius:8px; border:1px solid var(--border-subtle);">
+                <span style="font-family:var(--font-mono); font-size:22px; font-weight:800; color:var(--accent-sky);">$80K ~ $120K</span>
+                <span style="font-size:11px; color:var(--text-muted);"> / 플랫폼·년</span>
+              </div>
+              <ul style="font-size:12px; color:var(--text-secondary); padding-left:17px; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
+                <li><strong>위협 라이브러리·EOB 월간 패치:</strong> 해상 항해레이더 및 지대공 탐색·화력관제 레이더 제원 DB 갱신</li>
+                <li><strong>PDW 펄스 분류 룰셋:</strong> 미식별 방사체 기초 PRI·스캔·주파수 도약 패턴 자동 분류</li>
+                <li><strong>지상통제소(GCS) 2D 전술 오버레이:</strong> 방위선(LOB) 및 교차측위 표적 표시 소프트웨어</li>
+                <li><strong>원격 헬스체크 및 펌웨어 유지보수:</strong> RF 수신기 교정(Calibration) 및 진단 패치</li>
+              </ul>
+            </div>
+            <div style="padding-top:10px; border-top:1px solid var(--border-subtle); font-size:11px; color:var(--text-muted);">
+              <strong style="color:var(--accent-sky);">권장 대상:</strong> 남중국해 연안국 전술기 및 동유럽 TB2 운용 부대
+            </div>
+          </article>
+
+          <!-- Tier 2: Pro AI -->
+          <article class="tier-card" style="border-color:rgba(168, 85, 247, 0.55); background:linear-gradient(180deg, #0D1224, #17132B);">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="badge badge-male">TIER 2 · PRO AI</span>
+                <span style="font-family:var(--font-mono); font-size:11px; color:#D8B4FE;">주간 AI 모델 OTA</span>
+              </div>
+              <h3 style="font-size:16px; font-weight:800; color:#FFFFFF;">온보드 AI 신호식별 · LPI/SEI 구독</h3>
+              <div style="margin:10px 0; padding:10px; background:var(--bg-surface); border-radius:8px; border:1px solid rgba(168, 85, 247, 0.35);">
+                <span style="font-family:var(--font-mono); font-size:22px; font-weight:800; color:#E879F9;">$180K ~ $260K</span>
+                <span style="font-size:11px; color:var(--text-muted);"> / 플랫폼·년 (Tier 1 포함)</span>
+              </div>
+              <ul style="font-size:12px; color:var(--text-secondary); padding-left:17px; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
+                <li><strong>온보드 AI 신호식별:</strong> 저피탐(LPI)·AESA 레이더 변조 신호 및 미지 방사체 실시간 클러스터링</li>
+                <li><strong>특정방사체 식별(SEI):</strong> 동일 기종 레이더·무전기 간 송신기 미세 RF 지문 구별 (암흑선박 추적)</li>
+                <li><strong>주간 AI 모델 OTA 업데이트:</strong> 전장 최신 포착 신호 기반 딥러닝 가중치 주간 갱신</li>
+                <li><strong>다중기체 TDOA/FDOA 정밀 위치산출:</strong> 편대 운용 시 방사체 정밀 좌표 산출 및 C-UAS 링크 탐지</li>
+              </ul>
+            </div>
+            <div style="padding-top:10px; border-top:1px solid var(--border-subtle); font-size:11px; color:var(--text-muted);">
+              <strong style="color:#D8B4FE;">권장 대상:</strong> NATO 동부전선·우크라이나, 싱가포르 공군, 사우디·UAE MALE 편대
+            </div>
+          </article>
+
+          <!-- Tier 3: Enterprise -->
+          <article class="tier-card" style="border-color:rgba(245, 158, 11, 0.45);">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span class="badge badge-me">TIER 3 · ENTERPRISE</span>
+                <span style="font-family:var(--font-mono); font-size:11px; color:#FCD34D;">전구 융합 · 디지털 트윈</span>
+              </div>
+              <h3 style="font-size:16px; font-weight:800; color:#FFFFFF;">주권형 전구 EMSO &amp; 디지털 트윈</h3>
+              <div style="margin:10px 0; padding:10px; background:var(--bg-surface); border-radius:8px; border:1px solid var(--border-subtle);">
+                <span style="font-family:var(--font-mono); font-size:22px; font-weight:800; color:var(--accent-amber);">$320K ~ $450K</span>
+                <span style="font-size:11px; color:var(--text-muted);"> / 플랫폼·년</span>
+              </div>
+              <ul style="font-size:12px; color:var(--text-secondary); padding-left:17px; display:flex; flex-direction:column; gap:6px; margin-bottom:12px;">
+                <li><strong>주권형 국방 클라우드 전구 EMSO 융합:</strong> UAV·함정·지상 SIGINT 수집 데이터의 전구 EOB 통합</li>
+                <li><strong>전자전 디지털 트윈:</strong> 방공망 탐지권 회피 경로 최적화 및 전자기 스펙트럼 시뮬레이션</li>
+                <li><strong>STANAG 4586/7085 · 전술링크 API 연동:</strong> 지휘통제·타격체계 실시간 표적 정보 공유</li>
+                <li><strong>전담 분석관(FSE) &amp; 24/7 긴급 분석:</strong> 신형 위협 포착 시 48시간 내 전용 식별 모델 배포</li>
+              </ul>
+            </div>
+            <div style="padding-top:10px; border-top:1px solid var(--border-subtle); font-size:11px; color:var(--text-muted);">
+              <strong style="color:#FCD34D;">권장 대상:</strong> 사우디·UAE 국방부 합동사령부 및 다국적 전구 감시 사령부
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 3-2. 5-Year ARR Growth & Gross Margin Simulator -->
+      <div class="panel-box" style="border-color:rgba(16, 185, 129, 0.35);">
+        <div class="toolbar-top">
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="badge badge-fit-prime">5-YEAR ARR &amp; GROSS MARGIN SIMULATOR</span>
+              <h3 style="font-size:15px; font-weight:800; color:#FFFFFF;">5개년 ARR 성장 및 매출총이익률(HW ~28% vs 구독 ~78%) 시뮬레이터</h3>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">초기 구독 Pod 대수, 연간 순증 대수, 상위 티어 비중 및 순매출 유지율(NDR)을 조정하여 5개년 ARR 성장과 매출총이익 추이를 비교합니다.</p>
+          </div>
+          <button type="button" class="btn" onclick="resetSubSimulator()">구독 기본값 복원</button>
+        </div>
+
+        <div class="sim-layout">
+          <div class="sim-controls">
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span style="font-weight:600; color:var(--text-secondary);">1. 초기 구독 Pod 대수 (1년차)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; color:var(--accent-sky);"><span id="sub-fleet-val">40</span> 대</span>
+              </div>
+              <input type="range" id="sub-fleet" min="10" max="150" step="5" value="40" oninput="runSubSimulator()" />
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span style="font-weight:600; color:var(--text-secondary);">2. 연간 순증 구독 Pod 대수 (YoY 추가)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; color:var(--accent-emerald);">+<span id="sub-add-val">25</span> 대 / 년</span>
+              </div>
+              <input type="range" id="sub-add" min="5" max="60" step="5" value="25" oninput="runSubSimulator()" />
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span style="font-weight:600; color:var(--text-secondary);">3. 상위 티어 비중 (Pro AI + Enterprise)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; color:#E879F9;"><span id="sub-pro-mix-val">65</span>%</span>
+              </div>
+              <input type="range" id="sub-pro-mix" min="10" max="100" step="5" value="65" oninput="runSubSimulator()" />
+            </div>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:4px;">
+                <span style="font-weight:600; color:var(--text-secondary);">4. 순매출 유지율 (NDR · 업셀링 반영)</span>
+                <span style="font-family:var(--font-mono); font-weight:800; color:var(--accent-amber);"><span id="sub-ndr-val">112</span>% / 년</span>
+              </div>
+              <input type="range" id="sub-ndr" min="95" max="130" step="1" value="112" oninput="runSubSimulator()" />
+            </div>
+
+            <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:9px; padding:11px; font-size:11px; color:var(--text-muted); line-height:1.55;">
+              <strong style="color:#FFFFFF; display:block; margin-bottom:3px;">매출총이익률(Gross Margin) 구조 비교:</strong>
+              &bull; ES Pod 하드웨어 평균 총이익률: <strong style="color:var(--accent-sky);">~28%</strong><br/>
+              &bull; 신호분석 구독 서비스 평균 총이익률: <strong style="color:var(--accent-emerald);">~78%</strong> (+50%p 고수익 레버리지)
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:14px;">
+            <div class="sim-kpi-grid">
+              <div class="sim-kpi-box">
+                <span style="font-size:11px; color:var(--text-muted); display:block;">1년차 구독 ARR</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:var(--accent-sky); display:block; margin-top:4px;" id="sub-out-y1">$0.0M</span>
+                <span style="font-size:10px; color:#64748B;" id="sub-out-arpu">평균 ARPU $0K</span>
+              </div>
+              <div class="sim-kpi-box" style="border-color:rgba(168, 85, 247, 0.45);">
+                <span style="font-size:11px; color:#E9D5FF; display:block;">5년차 도달 ARR</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:#E879F9; display:block; margin-top:4px;" id="sub-out-y5">$0.0M</span>
+                <span style="font-size:10px; color:var(--text-muted);" id="sub-out-y5-fleet">누적 활성 0대</span>
+              </div>
+              <div class="sim-kpi-box" style="border-color:rgba(16, 185, 129, 0.4);">
+                <span style="font-size:11px; color:#6EE7B7; display:block;">5년 누적 구독매출</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:var(--accent-emerald); display:block; margin-top:4px;" id="sub-out-cum">$0.0M</span>
+                <span style="font-size:10px; color:var(--text-muted);">순수 구독 매출</span>
+              </div>
+              <div class="sim-kpi-box" style="border-color:rgba(245, 158, 11, 0.4);">
+                <span style="font-size:11px; color:#FCD34D; display:block;">5년 구독 매출총이익</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:var(--accent-amber); display:block; margin-top:4px;" id="sub-out-gp">$0.0M</span>
+                <span style="font-size:10px; color:var(--text-muted);">78% 마진 기준</span>
+              </div>
+              <div class="sim-kpi-box">
+                <span style="font-size:11px; color:var(--text-muted); display:block;">구독 매출총이익률</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:var(--accent-emerald); display:block; margin-top:4px;">78.0%</span>
+                <span style="font-size:10px; color:#64748B;">SW/AI 모델 중심</span>
+              </div>
+              <div class="sim-kpi-box">
+                <span style="font-size:11px; color:var(--text-muted); display:block;">HW 대비 마진 격차</span>
+                <span style="font-family:var(--font-mono); font-size:16px; font-weight:800; color:#D8B4FE; display:block; margin-top:4px;">+50.0%p</span>
+                <span style="font-size:10px; color:#64748B;">HW 약 28% 대비</span>
+              </div>
+            </div>
+
+            <!-- 5-Year ARR & Gross Margin Pure SVG Chart -->
+            <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:14px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                <span style="font-size:12px; font-weight:700; color:#FFFFFF;">📈 5개년 ARR 성장 및 구독 매출총이익(78%) vs HW 마진(28%) SVG 차트</span>
+                <span style="font-size:11px; font-family:var(--font-mono); color:var(--accent-emerald);">Year 1 → Year 5</span>
+              </div>
+              <div id="sub-arr-svg"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3-3. Air-Gapped / Sovereign Defense Cloud Deployment Architecture -->
+      <div class="panel-box">
+        <div style="margin-bottom:14px;">
+          <h3 style="font-size:15px; font-weight:800; color:#FFFFFF;">폐쇄망(Air-Gapped) 및 주권 국방 클라우드 배포 아키텍처</h3>
+          <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">MOSA/SOSA 엣지 컨테이너, HSM 오프라인 라이선스 토큰, 일방향 데이터 다이오드 및 O&amp;M 예산 연계 구조</p>
+        </div>
+
+        <div class="arch-grid">
+          <div class="portfolio-card" style="border-color:rgba(56, 189, 248, 0.35);">
+            <span class="badge badge-scs" style="margin-bottom:8px;">MOSA / SOSA 엣지 컨테이너</span>
+            <h4 style="font-size:14px; font-weight:800; color:#FFFFFF; margin-bottom:6px;">하드웨어·알고리즘 분리형 컨테이너</h4>
+            <p style="font-size:12px; color:var(--text-secondary); line-height:1.55;">
+              MOSA/SOSA 개방형 표준을 준수하여 RF 프론트엔드와 AI 신호식별 컨테이너(LPI 분류기, SEI 모델)를 분리합니다. 기체 항전·감항 재인증 없이 신규 신호 모델 컨테이너만 신속 교체할 수 있습니다.
+            </p>
+          </div>
+
+          <div class="portfolio-card" style="border-color:rgba(168, 85, 247, 0.35);">
+            <span class="badge badge-male" style="margin-bottom:8px;">HSM 토큰 &amp; 일방향 데이터 다이오드</span>
+            <h4 style="font-size:14px; font-weight:800; color:#FFFFFF; margin-bottom:6px;">폐쇄망 라이선스 통제 및 보안 반입</h4>
+            <p style="font-size:12px; color:var(--text-secondary); line-height:1.55;">
+              인터넷 단절 군 폐쇄망에서는 <strong>HSM(하드웨어 보안모듈) 기반 오프라인 라이선스 토큰</strong>으로 구독 만료일과 활성 기능을 통제하고, 위협 EOB·모델 업데이트는 <strong>일방향 데이터 다이오드</strong> 또는 암호화 매체로 반입합니다.
+            </p>
+          </div>
+
+          <div class="portfolio-card" style="border-color:rgba(16, 185, 129, 0.35);">
+            <span class="badge badge-fit-prime" style="margin-bottom:8px;">주권 클라우드 &amp; O&amp;M 예산</span>
+            <h4 style="font-size:14px; font-weight:800; color:#FFFFFF; margin-bottom:6px;">전장 데이터 주권 및 지속 운영예산 확보</h4>
+            <p style="font-size:12px; color:var(--text-secondary); line-height:1.55;">
+              수집된 전장 원시 신호(IQ/PDW)는 고객국 <strong>주권형 국방 클라우드(On-Premise)</strong> 내부에만 보관하여 정보 유출 우려를 차단하며, 일회성 획득비가 아닌 매년 집행 가능한 <strong>운영유지비(O&amp;M) 예산</strong>과 연계합니다.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         TAB 4: 권역별 작전 브리핑 & BD 체크리스트
+         ===================================================================== -->
+    <div id="tab-panel-4" class="hidden" style="display:flex; flex-direction:column; gap:20px;">
+
+      <!-- 4-1. 3-Theater Operational & Subscription Briefings -->
+      <div id="briefing-cards-target" class="briefing-grid"></div>
+
+      <!-- 4-2. Interactive BD Checklist & Strategic Notes Pad -->
+      <div class="bd-layout">
+        <div class="panel-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+            <div>
+              <h3 style="font-size:15px; font-weight:800; color:#FFFFFF;">사업개발(BD) · 기술엔지니어링 실행 체크리스트</h3>
+              <p style="font-size:11px; color:var(--text-muted); margin-top:2px;">체크 상태와 신규 항목은 브라우저 localStorage에 자동 저장됩니다.</p>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:13px; font-weight:800; color:var(--accent-emerald);" id="chk-progress-txt">0/0 (0%)</span>
+          </div>
+
+          <div style="width:100%; height:8px; background:var(--bg-input); border-radius:999px; overflow:hidden; margin-bottom:14px; border:1px solid var(--border-subtle);">
+            <div id="chk-progress-bar" style="height:100%; width:0%; background:var(--accent-emerald); transition:width 0.25s ease;"></div>
+          </div>
+
+          <div id="chk-list-target"></div>
+
+          <form onsubmit="addChecklistItem(event)" style="display:flex; gap:8px; margin-top:12px;">
+            <input type="text" id="new-chk-input" class="form-control" placeholder="새 실행 과제 입력 (예: UAE EDGE Reach-S 외장 파일런 ICD 및 구독 번들 제안)..." />
+            <button type="submit" class="btn btn-primary" style="white-space:nowrap;">+ 항목 추가</button>
+          </form>
+        </div>
+
+        <div class="panel-box" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <h3 style="font-size:15px; font-weight:800; color:#FFFFFF;">전략 검토 메모장 (LocalStorage 자동저장)</h3>
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--accent-emerald);" id="memo-saved-badge">AUTO-SAVED</span>
+            </div>
+            <p style="font-size:11px; color:var(--text-muted); margin-bottom:10px;">권역별 영업 메모, OEM 협상 포인트 및 신호분석 구독 가격·계약 조건을 자유롭게 기록하세요.</p>
+            <textarea id="strategy-memo" rows="15" class="form-control" style="font-family:var(--font-mono); font-size:12px; line-height:1.55; resize:vertical;" oninput="saveMemo()"></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+            <button type="button" class="btn" onclick="copyMemo()">📋 메모 복사</button>
+            <button type="button" class="btn btn-primary" onclick="saveMemo(); showToast('전략 메모가 저장되었습니다.', 'success')">💾 수동 저장</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      TRI-THEATER UAV &amp; ES POD MARKET INTELLIGENCE · PRODUCTION DEPLOYMENT BUILD (ZERO-CDN · OFFLINE SAFE · STRICT NON-CN / NON-TW POLICY)
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       MODAL 1: UAV DETAIL & SWAP-C RETROFIT MARGIN MODAL
+       ======================================================================= -->
+  <div id="detail-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeDetailModal()">
+    <div class="modal-panel" id="detail-modal-body"></div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 2: ADD / EDIT UAV PLATFORM MODAL
+       ======================================================================= -->
+  <div id="edit-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeEditModal()">
+    <div class="modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; border-bottom:1px solid var(--border-subtle); margin-bottom:14px;">
+        <h3 style="font-size:16px; font-weight:800; color:#FFFFFF;" id="edit-modal-title">신규 무인기(UAV) 기체 등록</h3>
+        <button type="button" class="btn" style="padding:4px 9px; min-height:30px;" onclick="closeEditModal()">✕</button>
+      </div>
+
+      <form id="uav-form" onsubmit="saveUavRecord(event)" style="display:flex; flex-direction:column; gap:12px;">
+        <input type="hidden" id="f-id" />
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="f-region">작전 권역 *</label>
+            <select id="f-region" class="form-control" required>
+              <option value="남중국해">남중국해</option>
+              <option value="유럽">유럽</option>
+              <option value="중동">중동</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="f-country">운용 국가명 (중국·대만 제외) *</label>
+            <input type="text" id="f-country" class="form-control" required placeholder="예: 필리핀, 폴란드, UAE" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="f-model">기종 / 모델명 *</label>
+            <input type="text" id="f-model" class="form-control" required placeholder="예: Bayraktar TB2, Falco Xplorer" />
+          </div>
+          <div>
+            <label class="field-label" for="f-manufacturer">제조사 (OEM) *</label>
+            <input type="text" id="f-manufacturer" class="form-control" required placeholder="예: Baykar, Leonardo, EDGE Group" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="f-origin">제조 원산국 *</label>
+            <input type="text" id="f-origin" class="form-control" required placeholder="예: 튀르키예, 이탈리아, UAE" />
+          </div>
+          <div>
+            <label class="field-label" for="f-class">크기 · 체급 분류 *</label>
+            <select id="f-class" class="form-control" required>
+              <option value="MALE급">MALE급 (중고도 장기체공)</option>
+              <option value="중형·전술급">중형·전술급 (Tactical/Medium)</option>
+              <option value="소형·미니급">소형·미니급 (Small/Mini)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="f-wingspan">날개폭 / 크기 제원 *</label>
+            <input type="text" id="f-wingspan" class="form-control" required placeholder="예: 날개폭 12.0m" />
+          </div>
+          <div>
+            <label class="field-label" for="f-mtow">최대이륙중량 MTOW (kg) *</label>
+            <input type="number" id="f-mtow" class="form-control" required min="1" value="700" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="f-payload">최대 탑재중량 (kg) *</label>
+            <input type="number" id="f-payload" class="form-control" required min="1" value="150" />
+          </div>
+          <div>
+            <label class="field-label" for="f-altitude">최대 운용고도 *</label>
+            <input type="text" id="f-altitude" class="form-control" required placeholder="예: 25,000 ft (7,620 m)" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="f-endurance">최대 체공시간 (hr) *</label>
+            <input type="number" id="f-endurance" class="form-control" required min="1" value="24" />
+          </div>
+          <div>
+            <label class="field-label" for="f-fleet">추정 보유대수 (기) *</label>
+            <input type="number" id="f-fleet" class="form-control" required min="1" value="6" />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="f-power">임무장비 가용전력 (W) *</label>
+            <input type="number" id="f-power" class="form-control" required min="20" value="500" />
+          </div>
+          <div>
+            <label class="field-label" for="f-fit">ES Pod 개조적합도 *</label>
+            <select id="f-fit" class="form-control" required>
+              <option value="최상">최상 (Prime Target)</option>
+              <option value="양호">양호 (Viable Retrofit)</option>
+              <option value="제한적">제한적 (Limited)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="field-label" for="f-sensors">기존 탑재장비 / 임무센서 *</label>
+          <input type="text" id="f-sensors" class="form-control" required placeholder="예: EO/IR 감시터렛, SAR 해상레이더, SATCOM" />
+        </div>
+
+        <div>
+          <label class="field-label" for="f-retrofit">ES Pod 개조장착 및 신호분석 구독 포인트 *</label>
+          <textarea id="f-retrofit" rows="3" class="form-control" required placeholder="주익 하드포인트 활용 가능 여부, SWaP-C 여유도 및 구독 결합 전략을 입력하세요."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px; padding-top:8px; border-top:1px solid var(--border-subtle);">
+          <button type="button" class="btn" onclick="closeEditModal()">취소</button>
+          <button type="submit" class="btn btn-primary">저장하기</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 3: CUSTOM CONFIRMATION MODAL FOR FULL RESET
+       ======================================================================= -->
+  <div id="reset-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeResetModal()">
+    <div class="modal-panel" style="max-width:440px;">
+      <h3 style="font-size:16px; font-weight:800; color:#FFFFFF; margin-bottom:8px;">데이터 및 설정 초기화</h3>
+      <p style="font-size:12px; color:var(--text-secondary); line-height:1.55; margin-bottom:16px;">
+        사용자가 추가·수정한 무인기 데이터, 체크리스트 상태 및 전략 메모를 모두 지우고 기본 비중국·비대만 44종 기준으로 복원하시겠습니까?
+      </p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn" onclick="closeResetModal()">취소</button>
+        <button type="button" class="btn btn-danger" onclick="confirmFullReset()">초기화 실행</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       MODAL 4: HIGH-BUYABILITY ES POD OPTIMAL SPEC GENERATOR MODAL
+       ======================================================================= -->
+  <div id="spec-gen-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeSpecGeneratorModal()">
+    <div class="modal-panel spec-modal-panel">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--border-subtle); margin-bottom:14px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg,#0284C7,#6D28D9); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+              <path d="m15.5 8.5 3.5-3.5"/>
+            </svg>
+          </div>
+          <div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <h3 style="font-size:17px; font-weight:800; color:#FFFFFF;">🎯 고구매력 ES Pod 최적 스펙 생성기 (High-Buyability Spec Generator)</h3>
+              <span class="badge badge-fit-prime">비중국·비대만 44종 실데이터 연동</span>
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">선택 작전 권역과 주력 기체 체급에 맞춰 수출 성사율이 가장 높은 SWaP-C·개방형 아키텍처·구독 번들 목표 스펙을 자동 산출합니다.</p>
+          </div>
+        </div>
+        <button type="button" class="btn" style="padding:4px 9px; min-height:30px;" onclick="closeSpecGeneratorModal()">✕</button>
+      </div>
+
+      <!-- Interactive Generator Controls -->
+      <div class="spec-controls-grid">
+        <div>
+          <label class="field-label" for="sg-theater">1. 목표 작전 권역</label>
+          <select id="sg-theater" class="form-control" onchange="generateOptimalPodSpec(false)">
+            <option value="ALL">전체 3대 권역 통합 (남중국해·유럽·중동)</option>
+            <option value="남중국해">남중국해 (해양감시 MDA · 염무 내구)</option>
+            <option value="유럽">유럽 (NATO 동부전선 · A2/AD TDOA)</option>
+            <option value="중동">중동 (걸프 방공·대드론 · 현지조립)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="sg-track">2. 목표 기체 체급 · 포드 트랙</label>
+          <select id="sg-track" class="form-control" onchange="generateOptimalPodSpec(false)">
+            <option value="AUTO">권역 최적 자동 추천 (권역 주력기 자동 분석)</option>
+            <option value="TYPE_L">Type-L: 전술급 주력 모델 (12~18kg, 목표 15kg)</option>
+            <option value="TYPE_M">Type-M: MALE급 고성능 모델 (35~55kg, 목표 45kg)</option>
+            <option value="TWO_TRACK">Two-Track: Type-L + Type-M 패키지 병행 제안</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="sg-driver">3. 구매결정 최우선 최적화 기준</label>
+          <select id="sg-driver" class="form-control" onchange="generateOptimalPodSpec(false)">
+            <option value="ITAR_FREE">수출통제 자유도 (100% ITAR-Free) 최우선</option>
+            <option value="PLUG_PLAY">무개조 Plug-and-Play 감항최적화</option>
+            <option value="SUB_LTV">구독형 (EMSO-as-a-Service) LTV 극대화</option>
+            <option value="NATO_SOSA">NATO SOSA / MOSA 개방형 표준 준수</option>
+          </select>
+        </div>
+
+        <div>
+          <button type="button" class="btn btn-spec-gen" style="width:100%; height:36px;" onclick="generateOptimalPodSpec(true)">
+            ⚡ 최적 스펙 자동 산출 실행
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Generated Output Container -->
+      <div id="sg-output-container"></div>
+
+      <!-- Action Footer -->
+      <div class="spec-action-bar">
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="button" class="btn btn-primary" onclick="applyGeneratedSpecToSimulator()">
+            📊 시뮬레이터에 즉시 적용 (Apply to Simulator)
+          </button>
+          <button type="button" class="btn" onclick="copyGeneratedSpecSrd()">
+            📋 스펙 제안서(SRD 요약) 복사
+          </button>
+          <button type="button" class="btn" onclick="downloadGeneratedSpecFile()">
+            💾 TXT/JSON 스펙시트 다운로드
+          </button>
+          <button type="button" class="btn btn-success" onclick="appendGeneratedSpecToMemo()">
+            📌 전략 메모장에 자동 저장
+          </button>
+        </div>
+        <button type="button" class="btn" onclick="closeSpecGeneratorModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =======================================================================
+       JAVASCRIPT: DATA, POLICY GUARD, CHARTS, SIMULATORS & STORAGE
+       ======================================================================= -->
+  <script>
+    const STORAGE_KEY = 'es_pod_intel_v1_prod';
+
+    /**
+     * Strict exclusion guard blocking China, Chinese-origin UAVs, and Taiwan (ROC).
+     */
+    function violatesExclusionPolicy(item) {
+      if (!item) return true;
+      const text = `${item.country || ''} ${item.model || ''} ${item.manufacturer || ''} ${item.origin || ''} ${item.sensors || ''} ${item.retrofitNotes || ''}`.toLowerCase();
+      const forbiddenTokens = [
+        '중국', '중국산', '중공', '인민해방군', 'plaaf', 'plan',
+        'china', 'chinese', 'prc', 'chengdu', 'caig', 'catic', 'avci',
+        'wing loong', '翼龙', 'pterodactyl', 'caihong', '彩虹', 'ch-4', 'ch-5', 'ch4', 'ch5',
+        'gj-1', 'gj-2', 'wz-7', 'wz-8', 'bzk-005', 'bzk-007', 'tb-001', 'fh-97',
+        '대만', '중화민국', 'taiwan', 'roc', 'ncsist', '중산과학연구원',
+        'teng yun', '騰雲', 'kestrel', '銳鳶', 'albatross', '紅雀', 'cardinal'
+      ];
+      return forbiddenTokens.some(token => text.includes(token));
+    }
+
+    // -------------------------------------------------------------------------
+    // 1. BASELINE DATASET: 44 NON-CHINESE, NON-TAIWANESE UAV PLATFORMS
+    // -------------------------------------------------------------------------
+    const INITIAL_UAVS = [
+      // =====================================================================
+      // THEATER 1: 남중국해 (South China Sea) - 16종
+      // =====================================================================
+      {
+        id: 'scs-ph-hermes900',
+        region: '남중국해',
+        country: '필리핀',
+        model: 'Hermes 900 (Elbit)',
+        manufacturer: 'Elbit Systems',
+        origin: '이스라엘',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 15.0m',
+        mtowKg: 1180,
+        payloadKg: 350,
+        altitude: '30,000 ft (9,144 m)',
+        enduranceHr: 36,
+        fleetCount: 9,
+        availPowerW: 950,
+        fit: '최상',
+        sensors: 'DCoMPASS EO/IR, Maritime Radar, COMINT/ESM 페이로드 베이',
+        retrofitNotes: '필리핀 공군 주력 MALE급 해상초계기. 350kg 탑재여력과 여유 발전 용량이 우수하여 주익 하드포인트 또는 동체 하부 외장형 ES Pod 장착 및 신호분석 구독 결합에 최적.'
+      },
+      {
+        id: 'scs-ph-hermes450',
+        region: '남중국해',
+        country: '필리핀',
+        model: 'Hermes 450',
+        manufacturer: 'Elbit Systems',
+        origin: '이스라엘',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 10.5m',
+        mtowKg: 550,
+        payloadKg: 180,
+        altitude: '18,000 ft (5,486 m)',
+        enduranceHr: 17,
+        fleetCount: 9,
+        availPowerW: 480,
+        fit: '최상',
+        sensors: 'CoMPASS EO/IR, 전술 데이터링크',
+        retrofitNotes: '주익 하부 하드포인트 2개소 보유. 기존 EO/IR 외 15~28kg급 경량 전술 ES Pod 외장 장착에 최적화된 기종으로 다수 기체 일괄 개조 수요 유망.'
+      },
+      {
+        id: 'scs-ph-tb2',
+        region: '남중국해',
+        country: '필리핀',
+        model: 'Bayraktar TB2',
+        manufacturer: 'Baykar',
+        origin: '튀르키예',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 12.0m',
+        mtowKg: 700,
+        payloadKg: 150,
+        altitude: '25,000 ft (7,620 m)',
+        enduranceHr: 27,
+        fleetCount: 8,
+        availPowerW: 550,
+        fit: '최상',
+        sensors: 'EO/IR 감시터렛, 전술 데이터링크',
+        retrofitNotes: '서필리핀해 감시용 도입 기체. 주익 하드포인트 4개소 중 여유 스테이션을 활용해 해상 X/S밴드 레이더 탐지·방향탐지 ES Pod 장착 용이.'
+      },
+      {
+        id: 'scs-ph-scaneagle',
+        region: '남중국해',
+        country: '필리핀',
+        model: 'ScanEagle',
+        manufacturer: 'Insitu/Boeing',
+        origin: '미국',
+        uavClass: '소형·미니급',
+        wingspan: '날개폭 3.1m',
+        mtowKg: 22,
+        payloadKg: 6,
+        altitude: '19,500 ft (5,944 m)',
+        enduranceHr: 20,
+        fleetCount: 14,
+        availPowerW: 90,
+        fit: '양호',
+        sensors: '주야간 EO/MWIR 터렛, 소형 AIS',
+        retrofitNotes: '해군·공군 다수 운용. 외장 포드 대신 페이로드 베이 교체형 초소형(3~5kg, 65W 이하) 항해레이더·통신 경보 ESM 모듈로 틈새 진입 가능.'
+      },
+      {
+        id: 'scs-id-ankas',
+        region: '남중국해',
+        country: '인도네시아',
+        model: 'Anka-S',
+        manufacturer: 'TAI',
+        origin: '튀르키예',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 17.5m',
+        mtowKg: 1700,
+        payloadKg: 350,
+        altitude: '30,000 ft (9,144 m)',
+        enduranceHr: 30,
+        fleetCount: 12,
+        availPowerW: 1100,
+        fit: '최상',
+        sensors: 'CATS EO/IR, SAR/GMTI 해상레이더, SATCOM',
+        retrofitNotes: '국영 PT DI 현지 조립라인 연계. STANAG 4586 및 MIL-STD-1760 표준 파일런 지원으로 외장형 ES Pod 통합 난이도 낮음. 북나투나해 감시 최우선 타겟.'
+      },
+      {
+        id: 'scs-id-aerostar',
+        region: '남중국해',
+        country: '인도네시아',
+        model: 'Aerostar TUAV',
+        manufacturer: 'Aeronautics',
+        origin: '이스라엘',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 8.7m',
+        mtowKg: 230,
+        payloadKg: 50,
+        altitude: '18,000 ft (5,486 m)',
+        enduranceHr: 12,
+        fleetCount: 6,
+        availPowerW: 320,
+        fit: '양호',
+        sensors: 'EO/IR 감시터렛, 전술 통신중계기',
+        retrofitNotes: '인니 공군 운용 전술기. 50kg 탑재 한계 중 약 18~22kg 여유를 활용해 Type-L 경량 해상 레이더 탐지 ES Pod 개조장착 가능.'
+      },
+      {
+        id: 'scs-id-wulung',
+        region: '남중국해',
+        country: '인도네시아',
+        model: 'Wulung',
+        manufacturer: 'PT DI',
+        origin: '인도네시아',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 6.3m',
+        mtowKg: 125,
+        payloadKg: 25,
+        altitude: '12,000 ft (3,658 m)',
+        enduranceHr: 6,
+        fleetCount: 6,
+        availPowerW: 180,
+        fit: '양호',
+        sensors: '자국산 EO/IR 카메라',
+        retrofitNotes: '인니 자국산 기체로 국방부 절충교역(IDKLO) 충족 및 PT DI와의 공동 R&D 테스트베드로 활용 가치 높음.'
+      },
+      {
+        id: 'scs-my-ankas',
+        region: '남중국해',
+        country: '말레이시아',
+        model: 'Anka-S',
+        manufacturer: 'TAI',
+        origin: '튀르키예',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 17.5m',
+        mtowKg: 1700,
+        payloadKg: 350,
+        altitude: '30,000 ft (9,144 m)',
+        enduranceHr: 30,
+        fleetCount: 6,
+        availPowerW: 1100,
+        fit: '최상',
+        sensors: 'SAR/ISAR 해상레이더, EO/IR, SATCOM',
+        retrofitNotes: '말레이시아 공군(RMAF) 도입 기종. 사라왁 연안 남중국해 에너지 광구 감시용 ES Pod 및 암흑선박 식별 구독 패키지 제안 최적.'
+      },
+      {
+        id: 'scs-my-scaneagle',
+        region: '남중국해',
+        country: '말레이시아',
+        model: 'ScanEagle',
+        manufacturer: 'Insitu/Boeing',
+        origin: '미국',
+        uavClass: '소형·미니급',
+        wingspan: '날개폭 3.1m',
+        mtowKg: 22,
+        payloadKg: 6,
+        altitude: '19,500 ft (5,944 m)',
+        enduranceHr: 20,
+        fleetCount: 18,
+        availPowerW: 90,
+        fit: '양호',
+        sensors: 'EO/IR 터렛, 해상감시 AIS',
+        retrofitNotes: '말레이시아 해군에 18기 대규모 배치. 초소형 통신신호(COMINT)·레이더 경보 모듈화 시 다량 납품 잠재력 보유.'
+      },
+      {
+        id: 'scs-vn-orbiter2b',
+        region: '남중국해',
+        country: '베트남',
+        model: 'Orbiter 2B / 3B',
+        manufacturer: 'Aeronautics',
+        origin: '이스라엘',
+        uavClass: '소형·미니급',
+        wingspan: '날개폭 3.0~4.4m',
+        mtowKg: 32,
+        payloadKg: 5.5,
+        altitude: '18,000 ft (5,486 m)',
+        enduranceHr: 7,
+        fleetCount: 12,
+        availPowerW: 85,
+        fit: '제한적',
+        sensors: 'T-STAMP EO/IR/레이저 지시기',
+        retrofitNotes: '베트남 연안 및 도서 정찰용 소형 기체. 탑재중량 제약(5.5kg)으로 표준 ES Pod 장착은 제한적이며 초소형 수신기 검토 대상.'
+      },
+      {
+        id: 'scs-vn-hs6l',
+        region: '남중국해',
+        country: '베트남',
+        model: 'HS-6L',
+        manufacturer: 'Viettel',
+        origin: '베트남',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 22.0m',
+        mtowKg: 1200,
+        payloadKg: 250,
+        altitude: '32,800 ft (10,000 m)',
+        enduranceHr: 35,
+        fleetCount: 4,
+        availPowerW: 850,
+        fit: '최상',
+        sensors: '자국산 EO/IR, 해상감시레이더(개발형)',
+        retrofitNotes: '장거리 해상정찰 MALE 플랫폼. 스프래틀리 군도 감시용 핵심 RF 수신보드·방향탐지(DF) 모듈 기술이전(CKD) 유망.'
+      },
+      {
+        id: 'scs-sg-heron1',
+        region: '남중국해',
+        country: '싱가포르',
+        model: 'Heron 1',
+        manufacturer: 'IAI',
+        origin: '이스라엘',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 16.6m',
+        mtowKg: 1250,
+        payloadKg: 250,
+        altitude: '30,000 ft (9,144 m)',
+        enduranceHr: 40,
+        fleetCount: 8,
+        availPowerW: 900,
+        fit: '양호',
+        sensors: 'MOSAIC EO/IR, 해상감시레이더, 통합 C4I 링크',
+        retrofitNotes: '싱가포르 공군 주력 MALE기. 40시간 체공 및 250kg 페이로드를 갖췄으며 고사양 광대역(40GHz) 신호처리 및 Pro AI 구독 수요 유효.'
+      },
+      {
+        id: 'scs-sg-skyblade3',
+        region: '남중국해',
+        country: '싱가포르',
+        model: 'Skyblade III',
+        manufacturer: 'ST Engineering',
+        origin: '싱가포르',
+        uavClass: '소형·미니급',
+        wingspan: '날개폭 2.6m',
+        mtowKg: 5,
+        payloadKg: 1.2,
+        altitude: '10,000 ft (3,048 m)',
+        enduranceHr: 2,
+        fleetCount: 40,
+        availPowerW: 30,
+        fit: '제한적',
+        sensors: '초소형 EO/IR 카메라',
+        retrofitNotes: '근거리 정찰용 미니 무인기. 중량 및 전력 한계로 ES Pod 탑재 대상에서 제외.'
+      },
+      {
+        id: 'scs-bn-rq21a',
+        region: '남중국해',
+        country: '브루나이',
+        model: 'Integrator RQ-21A',
+        manufacturer: 'Insitu/Boeing',
+        origin: '미국',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 4.9m',
+        mtowKg: 61,
+        payloadKg: 18,
+        altitude: '19,500 ft (5,944 m)',
+        enduranceHr: 16,
+        fleetCount: 4,
+        availPowerW: 220,
+        fit: '양호',
+        sensors: 'EO/IR, 해상감시 AIS, 다중 페이로드 베이',
+        retrofitNotes: '브루나이 왕립군 EEZ 감시용 도입 기종. 모듈식 페이로드 베이(18kg 한계)를 지원하여 8~12kg급 초경량 해상 ES 모듈 탑재 가능.'
+      },
+      {
+        id: 'scs-us-mq9b-pac',
+        region: '남중국해',
+        country: '미 태평양사령부/작전전력',
+        model: 'MQ-9B SeaGuardian',
+        manufacturer: 'General Atomics',
+        origin: '미국',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 24.0m',
+        mtowKg: 5670,
+        payloadKg: 1700,
+        altitude: '40,000 ft (12,192 m)',
+        enduranceHr: 40,
+        fleetCount: 10,
+        availPowerW: 3500,
+        fit: '양호',
+        sensors: 'SeaVue 다중모드 해상레이더, Lynx SAR, EO/IR, 소노부이',
+        retrofitNotes: '인도·태평양 광역 해상초계 전개 전력. 표준 MIL-STD-1760 파일런 9개소 보유로 외장형 ESM 포드 상호운용성 검증 기준.'
+      },
+      {
+        id: 'scs-us-mq4c',
+        region: '남중국해',
+        country: '미 태평양사령부/작전전력',
+        model: 'MQ-4C Triton',
+        manufacturer: 'Northrop Grumman',
+        origin: '미국',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 39.9m',
+        mtowKg: 14628,
+        payloadKg: 1450,
+        altitude: '55,000 ft (16,764 m)',
+        enduranceHr: 30,
+        fleetCount: 6,
+        availPowerW: 4500,
+        fit: '제한적',
+        sensors: 'MFAS AESA 해상레이더, 내장형 통합 ESM/SIGINT',
+        retrofitNotes: '[전략급 고고도 벤치마크] 서태평양 전개 미 해군 전략 자산. 자체 통합 ESM 체계를 보유하고 있어 STANAG 데이터 포맷 호환성 기준점으로 활용.'
+      },
+
+      // =====================================================================
+      // THEATER 2: 유럽 (Europe) - 14종
+      // =====================================================================
+      {
+        id: 'eu-pl-tb2',
+        region: '유럽',
+        country: '폴란드',
+        model: 'Bayraktar TB2',
+        manufacturer: 'Baykar',
+        origin: '튀르키예',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 12.0m',
+        mtowKg: 700,
+        payloadKg: 150,
+        altitude: '25,000 ft (7,620 m)',
+        enduranceHr: 27,
+        fleetCount: 24,
+        availPowerW: 550,
+        fit: '최상',
+        sensors: 'Wescam MX-15D EO/IR, Osprey 30 AESA 레이더',
+        retrofitNotes: 'NATO 동부전선 핵심 전술무인기 24기 도입. 주익 하드포인트 4개소 및 150kg 탑재능력을 활용하여 대방공망 레이더 방향탐지(DF) ES Pod 개조장착 최적.'
+      },
+      {
+        id: 'eu-pl-flyeye',
+        region: '유럽',
+        country: '폴란드',
+        model: 'FlyEye',
+        manufacturer: 'WB Electronics',
+        origin: '폴란드',
+        uavClass: '소형·미니급',
+        wingspan: '날개폭 3.6m',
+        mtowKg: 12,
+        payloadKg: 3,
+        altitude: '13,000 ft (4,000 m)',
+        enduranceHr: 3,
+        fleetCount: 60,
+        availPowerW: 45,
+        fit: '제한적',
+        sensors: '주야간 EO/IR 듀얼 짐벌',
+        retrofitNotes: '포병 관측용 미니 무인기. 탑재중량(3kg) 한계로 외장 ES Pod 장착 부적합.'
+      },
+      {
+        id: 'eu-ro-tb2',
+        region: '유럽',
+        country: '루마니아',
+        model: 'Bayraktar TB2',
+        manufacturer: 'Baykar',
+        origin: '튀르키예',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 12.0m',
+        mtowKg: 700,
+        payloadKg: 150,
+        altitude: '25,000 ft (7,620 m)',
+        enduranceHr: 27,
+        fleetCount: 18,
+        availPowerW: 550,
+        fit: '최상',
+        sensors: 'EO/IR 감시터렛, 전술 데이터링크',
+        retrofitNotes: '흑해 연안 및 동부 국경 감시용 18기 도입. Baykar와의 공동마케팅(Co-Marketing) 패키지를 통해 흑해 함대·방공레이더 감시용 ES Pod 일괄 탑재 유망.'
+      },
+      {
+        id: 'eu-uk-protector',
+        region: '유럽',
+        country: '영국',
+        model: 'Protector RG Mk1 (MQ-9B)',
+        manufacturer: 'General Atomics',
+        origin: '미국',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 24.0m',
+        mtowKg: 5670,
+        payloadKg: 1700,
+        altitude: '40,000 ft (12,192 m)',
+        enduranceHr: 40,
+        fleetCount: 16,
+        availPowerW: 3500,
+        fit: '양호',
+        sensors: 'Lynx SAR, EO/IR, 9개 다목적 하드포인트',
+        retrofitNotes: '영국 공군 16기 도입. STANAG 4671 민간공역 감항인증 기체로, 표준 MIL-STD-1760 파일런 장착형 ES Pod 추가 통합 여유 탁월.'
+      },
+      {
+        id: 'eu-uk-watchkeeper',
+        region: '유럽',
+        country: '영국',
+        model: 'Watchkeeper WK450',
+        manufacturer: 'Thales UK / Elbit',
+        origin: '영국·이스라엘',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 10.9m',
+        mtowKg: 485,
+        payloadKg: 150,
+        altitude: '16,000 ft (4,877 m)',
+        enduranceHr: 16,
+        fleetCount: 30,
+        availPowerW: 450,
+        fit: '양호',
+        sensors: 'I-Master SAR/GMTI 레이더, CoMPASS EO/IR',
+        retrofitNotes: '영국 육군 운용 전술무인기. Hermes 450 계열 기골로 주익 하드포인트에 20~30kg급 경량 ES Pod 통합 구조 검증 완료.'
+      },
+      {
+        id: 'eu-fr-mq9a',
+        region: '유럽',
+        country: '프랑스',
+        model: 'MQ-9A Reaper',
+        manufacturer: 'General Atomics',
+        origin: '미국',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 20.1m',
+        mtowKg: 4760,
+        payloadKg: 1700,
+        altitude: '50,000 ft (15,240 m)',
+        enduranceHr: 27,
+        fleetCount: 12,
+        availPowerW: 3200,
+        fit: '양호',
+        sensors: 'MTS-B EO/IR, Lynx SAR, 외장 SIGINT 포드',
+        retrofitNotes: '프랑스 공군 외장 전자전 포드 통합 선례를 보유하여 외부 맞춤형 ES Pod 물리·전기적 연동 적합.'
+      },
+      {
+        id: 'eu-fr-patroller',
+        region: '유럽',
+        country: '프랑스',
+        model: 'Patroller',
+        manufacturer: 'Safran Electronics & Defense',
+        origin: '프랑스',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 18.0m',
+        mtowKg: 1300,
+        payloadKg: 250,
+        altitude: '25,000 ft (7,620 m)',
+        enduranceHr: 20,
+        fleetCount: 14,
+        availPowerW: 850,
+        fit: '최상',
+        sensors: 'Euroflir 410 EO/IR, PicoSAR 레이더, COMINT/ELINT 베이',
+        retrofitNotes: '프랑스 육군 주력 전술·MALE 무인기. 모듈식 동체·주익 포드 구조를 채택하여 35~50kg급 Type-M 전술 ES Pod 통합 용이.'
+      },
+      {
+        id: 'eu-de-herontp',
+        region: '유럽',
+        country: '독일',
+        model: 'Heron TP (German Heron)',
+        manufacturer: 'IAI / Airbus',
+        origin: '이스라엘',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 26.0m',
+        mtowKg: 5400,
+        payloadKg: 1000,
+        altitude: '45,000 ft (13,716 m)',
+        enduranceHr: 30,
+        fleetCount: 5,
+        availPowerW: 2800,
+        fit: '양호',
+        sensors: 'MOSAIC EO/IR, SAR 레이더, 위성통신',
+        retrofitNotes: '독일 연방군 운용 대형 MALE 플랫폼. 1,000kg 압도적 탑재량과 에어버스 DS의 임무체계 통합 경험을 활용한 고사양 ELINT Pod 연동 가능.'
+      },
+      {
+        id: 'eu-de-lunang',
+        region: '유럽',
+        country: '독일',
+        model: 'Luna NG',
+        manufacturer: 'Rheinmetall',
+        origin: '독일',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 5.3m',
+        mtowKg: 110,
+        payloadKg: 30,
+        altitude: '16,400 ft (5,000 m)',
+        enduranceHr: 12,
+        fleetCount: 25,
+        availPowerW: 250,
+        fit: '양호',
+        sensors: '고해상도 EO/IR, COMINT/EW 옵션 페이로드',
+        retrofitNotes: '독일 연방군 차세대 전술 정찰기. 30kg 탑재 한계 내 Type-L 경량 전술 ES 모듈(12~16kg) 탑재 적합.'
+      },
+      {
+        id: 'eu-de-eurodrone',
+        region: '유럽',
+        country: '독일',
+        model: 'Eurodrone (EuroMALE)',
+        manufacturer: 'Airbus / Dassault / Leonardo',
+        origin: '유럽 다국적',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 30.0m',
+        mtowKg: 11000,
+        payloadKg: 2300,
+        altitude: '45,000 ft (13,716 m)',
+        enduranceHr: 40,
+        fleetCount: 20,
+        availPowerW: 5000,
+        fit: '양호',
+        sensors: '다중임무 레이더, EO/IR, SIGINT/ELINT 모듈 베이',
+        retrofitNotes: '유럽 표준 MALE 플랫폼. 2,300kg 페이로드 한계로 40GHz급 하이엔드 전략 ELINT Pod 서브시스템 공급 타겟.'
+      },
+      {
+        id: 'eu-it-falcoxplorer',
+        region: '유럽',
+        country: '이탈리아',
+        model: 'Falco Xplorer',
+        manufacturer: 'Leonardo',
+        origin: '이탈리아',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 18.8m',
+        mtowKg: 1300,
+        payloadKg: 350,
+        altitude: '30,000 ft (9,144 m)',
+        enduranceHr: 24,
+        fleetCount: 6,
+        availPowerW: 1000,
+        fit: '최상',
+        sensors: 'Gabbiano T-80 레이더, LEOSS EO/IR, SAGE ESM',
+        retrofitNotes: 'ITAR-Free 설계로 지중해·중동·동남아 수출을 겨냥한 플랫폼. Leonardo와 제3국 수출 패키지용 경량 ES Pod 공동 협력 모델 유망.'
+      },
+      {
+        id: 'eu-gr-camcopter',
+        region: '유럽',
+        country: '그리스',
+        model: 'Camcopter S-100',
+        manufacturer: 'Schiebel',
+        origin: '오스트리아',
+        uavClass: '중형·전술급',
+        wingspan: '로터직경 3.4m',
+        mtowKg: 200,
+        payloadKg: 50,
+        altitude: '18,000 ft (5,486 m)',
+        enduranceHr: 6,
+        fleetCount: 10,
+        availPowerW: 350,
+        fit: '양호',
+        sensors: 'EO/IR 짐벌, 해상감시레이더, AIS',
+        retrofitNotes: '그리스 해군 호위함 탑재 수직이착륙(VTOL) 무인헬기. 50kg 탑재능력 중 15~20kg 여유로 함상 운용 Type-L 해상 ES Pod 통합 유효.'
+      },
+      {
+        id: 'eu-ua-pd2',
+        region: '유럽',
+        country: '우크라이나',
+        model: 'PD-2',
+        manufacturer: 'Ukrspecsystems',
+        origin: '우크라이나',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 5.0m',
+        mtowKg: 55,
+        payloadKg: 19,
+        altitude: '16,400 ft (5,000 m)',
+        enduranceHr: 12,
+        fleetCount: 45,
+        availPowerW: 200,
+        fit: '최상',
+        sensors: 'USG-400 EO/IR 짐벌, 항재밍 GPS',
+        retrofitNotes: '실전 고강도 전자전 환경 다량 운용 기체. 모듈형 페이로드 베이(19kg 한계)를 통해 적 방공레이더·드론 통제신호 조기경보용 Type-L 초경량 Pod 수요 최상.'
+      },
+      {
+        id: 'eu-es-sirtap',
+        region: '유럽',
+        country: '스페인',
+        model: 'SIRTAP',
+        manufacturer: 'Airbus Defence and Space',
+        origin: '스페인',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 12.0m',
+        mtowKg: 750,
+        payloadKg: 150,
+        altitude: '21,000 ft (6,400 m)',
+        enduranceHr: 20,
+        fleetCount: 27,
+        availPowerW: 520,
+        fit: '최상',
+        sensors: 'EO/IR 멀티센서, 다중임무 레이더, 전자전 모듈 옵션',
+        retrofitNotes: '스페인 국방부 27기 도입 확정. ITAR-Free 모듈형 페이로드 아키텍처를 채택하여 개발 초기 단계부터 ES Pod 옵션 통합 협의 최적.'
+      },
+
+      // =====================================================================
+      // THEATER 3: 중동 (Middle East) - 14종
+      // =====================================================================
+      {
+        id: 'me-sa-akinci',
+        region: '중동',
+        country: '사우디아라비아',
+        model: 'Bayraktar Akıncı',
+        manufacturer: 'Baykar',
+        origin: '튀르키예',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 20.0m',
+        mtowKg: 6000,
+        payloadKg: 1500,
+        altitude: '40,000 ft (12,192 m)',
+        enduranceHr: 24,
+        fleetCount: 20,
+        availPowerW: 3000,
+        fit: '최상',
+        sensors: 'AESA 레이더, EO/IR, 전자전(EW) 포드 스테이션, SATCOM',
+        retrofitNotes: '사우디 대형 MALE 도입 기종. 1,500kg 탑재능력과 다중 파일런을 보유해 40GHz급 고성능 ELINT/COMINT Pod 장착 및 Enterprise 구독 최우선 타겟.'
+      },
+      {
+        id: 'me-sa-karayelsu',
+        region: '중동',
+        country: '사우디아라비아',
+        model: 'Karayel-SU',
+        manufacturer: 'Vestel / Intra Defense',
+        origin: '튀르키예·사우디',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 13.0m',
+        mtowKg: 630,
+        payloadKg: 170,
+        altitude: '22,500 ft (6,858 m)',
+        enduranceHr: 20,
+        fleetCount: 40,
+        availPowerW: 550,
+        fit: '최상',
+        sensors: 'EO/IR 짐벌, SAR 레이더 옵션',
+        retrofitNotes: '사우디 현지(Intra Defense) 면허생산 40기 대규모 전력. ITAR-Free 외장형 ES Pod를 현지 조립 라인과 연계해 대량 공급할 수 있는 핵심 플랫폼.'
+      },
+      {
+        id: 'me-sa-vestel',
+        region: '중동',
+        country: '사우디아라비아',
+        model: 'Vestel Karayel (표준형)',
+        manufacturer: 'Vestel Savunma',
+        origin: '튀르키예',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 10.5m',
+        mtowKg: 550,
+        payloadKg: 70,
+        altitude: '22,500 ft (6,858 m)',
+        enduranceHr: 20,
+        fleetCount: 12,
+        availPowerW: 420,
+        fit: '양호',
+        sensors: 'EO/IR 감시터렛, 전술 데이터링크',
+        retrofitNotes: '국경 감시 및 조기경보 임무 투입 기종. 70kg 탑재 한계 내 Type-L 경량 전술 ES Pod(15~22kg) 개조장착 적합.'
+      },
+      {
+        id: 'me-ae-reachs',
+        region: '중동',
+        country: 'UAE',
+        model: 'Reach-S',
+        manufacturer: 'EDGE Group (ADASI)',
+        origin: 'UAE',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 12.0m',
+        mtowKg: 640,
+        payloadKg: 120,
+        altitude: '25,000 ft (7,620 m)',
+        enduranceHr: 24,
+        fleetCount: 100,
+        availPowerW: 600,
+        fit: '최상',
+        sensors: 'EDGE 자체 EO/IR, SAR/해상감시레이더, 모듈 베이',
+        retrofitNotes: 'UAE 국영 방산그룹 EDGE(ADASI)가 100기 대량 발주한 주력 플랫폼. EDGE와 합작(JV) 또는 서브시스템 공급 형태로 ES Pod 탑재 시 초대형 물량 확보 가능.'
+      },
+      {
+        id: 'me-ae-yabhon',
+        region: '중동',
+        country: 'UAE',
+        model: 'Yabhon United 40',
+        manufacturer: 'ADCOM Systems / EDGE',
+        origin: 'UAE',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 20.0m',
+        mtowKg: 1500,
+        payloadKg: 1000,
+        altitude: '23,000 ft (7,010 m)',
+        enduranceHr: 100,
+        fleetCount: 10,
+        availPowerW: 1500,
+        fit: '양호',
+        sensors: '다중 EO/IR, SAR 레이더, 4개 주익 하드포인트',
+        retrofitNotes: '초장기 체공(최대 100시간) 및 1,000kg 대용량 페이로드 기체. 걸프 해역 상시 전자정보(ELINT) 초계용 Type-M Pod 장착 여유 우수.'
+      },
+      {
+        id: 'me-ae-seeker400',
+        region: '중동',
+        country: 'UAE',
+        model: 'Seeker 400',
+        manufacturer: 'Denel / Paramount (UAE 합작)',
+        origin: '남아공·UAE',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 9.0m',
+        mtowKg: 450,
+        payloadKg: 100,
+        altitude: '18,000 ft (5,486 m)',
+        enduranceHr: 16,
+        fleetCount: 14,
+        availPowerW: 400,
+        fit: '최상',
+        sensors: '듀얼 페이로드(EO/IR + ESM/레이더) 동시 운용 베이',
+        retrofitNotes: '100% ITAR-Free 설계 기종. 듀얼 페이로드 동시 운용을 지원해 기존 EO/IR 유지 상태로 Type-L ES Pod 추가 장착 최적.'
+      },
+      {
+        id: 'me-ae-mq9b',
+        region: '중동',
+        country: 'UAE',
+        model: 'MQ-9B SkyGuardian',
+        manufacturer: 'General Atomics',
+        origin: '미국',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 24.0m',
+        mtowKg: 5670,
+        payloadKg: 1700,
+        altitude: '40,000 ft (12,192 m)',
+        enduranceHr: 40,
+        fleetCount: 18,
+        availPowerW: 3500,
+        fit: '양호',
+        sensors: 'SeaVue 해상레이더, Lynx SAR, EO/IR, 소노부이',
+        retrofitNotes: '아라비아해·페르시아만 광역 초계용 도입 기종. 대형 하드포인트와 풍부한 전력 여유를 보유하나 수출통제 조건 검토 필요.'
+      },
+      {
+        id: 'me-qa-tb2',
+        region: '중동',
+        country: '카타르',
+        model: 'Bayraktar TB2',
+        manufacturer: 'Baykar',
+        origin: '튀르키예',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 12.0m',
+        mtowKg: 700,
+        payloadKg: 150,
+        altitude: '25,000 ft (7,620 m)',
+        enduranceHr: 27,
+        fleetCount: 6,
+        availPowerW: 550,
+        fit: '최상',
+        sensors: 'EO/IR 터렛, 전술 링크',
+        retrofitNotes: '카타르 공군 운용 기종. 걸프 해역 천연가스 해상플랫폼 방어용 해상 레이더·드론 C2 탐지 ES Pod 패키지 제안 유효.'
+      },
+      {
+        id: 'me-kw-tb2',
+        region: '중동',
+        country: '쿠웨이트',
+        model: 'Bayraktar TB2',
+        manufacturer: 'Baykar',
+        origin: '튀르키예',
+        uavClass: '중형·전술급',
+        wingspan: '날개폭 12.0m',
+        mtowKg: 700,
+        payloadKg: 150,
+        altitude: '25,000 ft (7,620 m)',
+        enduranceHr: 27,
+        fleetCount: 18,
+        availPowerW: 550,
+        fit: '최상',
+        sensors: 'EO/IR 짐벌, 해상감시센서',
+        retrofitNotes: '쿠웨이트 국방부 대규모 도입 기종. 북부 걸프만 국경 및 영해 감시용 ES Pod 옵션 공급 최적.'
+      },
+      {
+        id: 'me-bh-camcopter',
+        region: '중동',
+        country: '바레인',
+        model: 'Camcopter S-100',
+        manufacturer: 'Schiebel',
+        origin: '오스트리아',
+        uavClass: '중형·전술급',
+        wingspan: '로터직경 3.4m',
+        mtowKg: 200,
+        payloadKg: 50,
+        altitude: '18,000 ft (5,486 m)',
+        enduranceHr: 6,
+        fleetCount: 4,
+        availPowerW: 350,
+        fit: '양호',
+        sensors: 'EO/IR 짐벌, 해상감시 AIS',
+        retrofitNotes: '바레인 해군 초계함 및 연안 기지 운용 VTOL 무인기. 페르시아만 소형 고속정·자폭드론 전파 탐지용 Type-L 경량 포드 탑재 적합.'
+      },
+      {
+        id: 'me-jo-mq1c',
+        region: '중동',
+        country: '요르단',
+        model: 'MQ-1C Gray Eagle (연합운용)',
+        manufacturer: 'General Atomics',
+        origin: '미국',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 17.0m',
+        mtowKg: 1633,
+        payloadKg: 488,
+        altitude: '29,000 ft (8,839 m)',
+        enduranceHr: 25,
+        fleetCount: 6,
+        availPowerW: 1400,
+        fit: '양호',
+        sensors: 'STARLite SAR/GMTI, MTS-A EO/IR, 다중 페이로드 파일런',
+        retrofitNotes: '요르단 북부·동부 국경 방공 및 대드론 감시 거점 운용. 488kg 탑재능력과 표준 파일런을 갖춰 외장형 ES Pod 통합 가능.'
+      },
+      {
+        id: 'me-om-camcopter',
+        region: '중동',
+        country: '오만',
+        model: 'Camcopter S-100',
+        manufacturer: 'Schiebel',
+        origin: '오스트리아',
+        uavClass: '중형·전술급',
+        wingspan: '로터직경 3.4m',
+        mtowKg: 200,
+        payloadKg: 50,
+        altitude: '18,000 ft (5,486 m)',
+        enduranceHr: 6,
+        fleetCount: 6,
+        availPowerW: 350,
+        fit: '양호',
+        sensors: 'EO/IR 터렛, 해상감시레이더',
+        retrofitNotes: '오만 왕립 해군·공군 호르무즈 해협 감시용 운용 기종. 협수로 통과 선박 및 무인기 RF 신호 조기탐지용 Type-L 포드 적합.'
+      },
+      {
+        id: 'me-il-herontp',
+        region: '중동',
+        country: '이스라엘',
+        model: 'Heron TP (Eitan)',
+        manufacturer: 'IAI',
+        origin: '이스라엘',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 26.0m',
+        mtowKg: 5400,
+        payloadKg: 1000,
+        altitude: '45,000 ft (13,716 m)',
+        enduranceHr: 30,
+        fleetCount: 12,
+        availPowerW: 2800,
+        fit: '제한적',
+        sensors: '자국산 ELINT/COMINT 대형 포드, SAR, EO/IR',
+        retrofitNotes: '[기술 벤치마크] 자국 IAI/Elbit의 최첨단 전자전 포드를 자체 탑재 운용 중이므로 고주파 부품·신호처리 알고리즘 벤치마킹 기준.'
+      },
+      {
+        id: 'me-il-hermes900',
+        region: '중동',
+        country: '이스라엘',
+        model: 'Hermes 900 Kochav / 450 Zik',
+        manufacturer: 'Elbit Systems',
+        origin: '이스라엘',
+        uavClass: 'MALE급',
+        wingspan: '날개폭 15.0m',
+        mtowKg: 1180,
+        payloadKg: 350,
+        altitude: '30,000 ft (9,144 m)',
+        enduranceHr: 36,
+        fleetCount: 24,
+        availPowerW: 950,
+        fit: '제한적',
+        sensors: '자국산 SkyJam / Elisra ESM 포드, EO/IR',
+        retrofitNotes: '[기술 벤치마크] Elbit 자사 전자전 포드를 통합 운용하는 실전 검증 플랫폼. 제3국 수출 시장에서 당사 ES Pod의 핵심 경쟁 기준 모델.'
+      }
+    ];
+
+    // -------------------------------------------------------------------------
+    // 2. 3-THEATER OPERATIONAL BRIEFINGS (STRICTLY NON-CHINA, NON-TAIWAN)
+    // -------------------------------------------------------------------------
+    const THEATER_BRIEFINGS = [
+      {
+        theater: '권역 1: 남중국해 (SCS)',
+        badge: '해양감시(MDA) · 레이더 ELINT & 구독',
+        badgeClass: 'badge-scs',
+        borderColor: 'rgba(56, 189, 248, 0.35)',
+        threatEnv: '서필리핀해·북나투나해·스프래틀리 일대의 AIS 소거 암흑선박 및 해상·연안 레이더 신호 탐지 소요와 전자전 분석 인력 보완 요구',
+        keyPlatforms: '필리핀(Hermes 900/450, TB2, ScanEagle), 인도네시아(Anka-S, Aerostar, Wulung), 말레이시아(Anka-S, ScanEagle), 베트남(HS-6L, Orbiter), 싱가포르(Heron 1), 브루나이(RQ-21A), 미 작전전력(MQ-9B, MQ-4C)',
+        salesPoints: [
+          '기체 내부 항전개조 없이 즉각 전력화 가능한 "독립 전원 + 전용 C-band 링크 내장형" 외장 ES Pod 제안',
+          '[신호분석 구독 연계] 암흑선박 특정방사체 식별(SEI) 및 월간 위협 EOB 패치 구독 번들로 분석관 인력 부족 해소',
+          '인도네시아 PT DI · 말레이시아 현지 조립(Offset) 연계로 아세안 국방부 절충교역 요건 충족'
+        ]
+      },
+      {
+        theater: '권역 2: 유럽 (EUROPE)',
+        badge: 'A2/AD 대응 · 주간 AI 신호 OTA 구독',
+        badgeClass: 'badge-eu',
+        borderColor: 'rgba(129, 140, 248, 0.35)',
+        threatEnv: 'NATO 동부전선 및 흑해 상공의 다층 방공망(A2/AD) 레이더 탐지와 고강도 GPS/통신 재밍 환경에서의 실시간 표적 위치산출 요구',
+        keyPlatforms: '폴란드(TB2, FlyEye), 루마니아(TB2), 영국(Protector RG1, WK450), 프랑스(Patroller, MQ-9A), 독일(Heron TP, Luna NG, Eurodrone), 이탈리아(Falco Xplorer), 그리스(S-100), 우크라이나(PD-2), 스페인(SIRTAP)',
+        salesPoints: [
+          '저피탐(LPI) 레이더 포착 및 다중기체 TDOA 정밀 방위·위치 산출과 STANAG 4586/7085 표준 호환성 강조',
+          '[신호분석 구독 연계] 전선 방공레이더·드론 주파수 변화에 대응하는 "Pro AI 신호식별 주간 OTA 구독" 소구',
+          'Baykar·Airbus·Leonardo와 동유럽 공동마케팅(Co-Marketing) 및 모듈형 페이로드 통합 협력'
+        ]
+      },
+      {
+        theater: '권역 3: 중동 (MENA)',
+        badge: '대드론·방공 감시 & Enterprise 구독',
+        badgeClass: 'badge-me',
+        borderColor: 'rgba(245, 158, 11, 0.35)',
+        threatEnv: '페르시아만·홍해 해상로 및 국경 지대의 미사일·자폭드론 발사 징후 조기탐지와 고온 사막 환경 내구성 요구',
+        keyPlatforms: '사우디아라비아(Akıncı, Karayel-SU, Vestel Karayel), UAE(Reach-S, Yabhon United 40, Seeker 400, MQ-9B), 카타르·쿠웨이트(TB2), 바레인·오만(S-100), 요르단(MQ-1C), 이스라엘(Heron TP, Hermes 900/450)',
+        salesPoints: [
+          '수출통제 지연을 줄이는 100% ITAR-Free 0.5~40GHz 고성능 ELINT/COMINT 포드 및 Type-M MALE 라인업 제안',
+          '[신호분석 구독 연계] 사우디·UAE 합동사령부 대상 주권형 국방 클라우드 기반 "Enterprise 전구 EMSO 융합 구독" 고부가 계약',
+          'UAE EDGE(Reach-S) 및 사우디 Intra Defense(Karayel-SU) 합작(JV)·CKD 현지 조립 연계'
+        ]
+      }
+    ];
+
+    const INITIAL_CHECKLIST = [
+      { id: 'c1', tag: '정책준수', text: '데이터베이스, 제안서 및 BOM 내 중국·중국산 및 대만 기체·부품 100% 배제 검증 완료', done: true },
+      { id: 'c2', tag: '제품라인업', text: 'Type-L 경량 전술형(12~18kg) 및 Type-M 고성능 MALE형(35~55kg) 투트랙 하드웨어 규격 확정', done: true },
+      { id: 'c3', tag: '신호구독', text: '신호분석 구독 3단계 티어(Essential / Pro AI / Enterprise) 단가 및 폐쇄망 HSM 라이선스 토큰 정책 수립', done: false },
+      { id: 'c4', tag: 'ITAR-Free', text: '비미국산 핵심 RF·FPGA 소자 BOM 확정 및 방위사업청 전략물자 수출허가 사전판정 진행', done: false },
+      { id: 'c5', tag: 'NATO표준', text: '유럽 전구 대응용 STANAG 4586(무인기 통제) 및 STANAG 7085(데이터링크) 인터페이스 프로토콜 검증', done: false },
+      { id: 'c6', tag: 'OEM협력', text: 'Baykar·TAI 및 유럽/중동 통합업체와 외장 파일런(MIL-STD-1760) ICD 확보 및 공동마케팅 MOU 추진', done: false }
+    ];
+
+    const INITIAL_MEMO = `[남중국해 · 유럽 · 중동 3대 권역 ES Pod & 신호분석 구독 전략 메모]
+* 정책 기준: 중국·중국산 플랫폼 및 대만(ROC) 기체 완전 배제.
+
+1. HW + 신호분석 구독 결합 수익 모델 (EMSO-as-a-Service):
+   - ES Pod 하드웨어 매출총이익률(~28%)을 보완하는 신호분석 구독(~78% 마진) 결합으로 5년 LTV 극대화.
+   - 남중국해: 암흑선박 SEI 식별 + 월간 EOB 갱신(Essential/Pro AI)으로 분석 인력 부족 해소.
+   - 유럽: 전선 방공레이더·드론 주파수 변화 대응 주간 AI 신호식별 OTA 구독(Pro AI) 소구.
+   - 중동: 사우디·UAE 주권형 국방 클라우드 전구 EMSO 융합 및 디지털 트윈(Enterprise) 추진.`;
+
+    // -------------------------------------------------------------------------
+    // 3. STATE & LOCALSTORAGE MANAGEMENT
+    // -------------------------------------------------------------------------
+    let state = {
+      uavs: [],
+      checklist: [],
+      memo: '',
+      globalRegion: 'ALL',
+      viewMode: 'card',
+      activeTab: 1
+    };
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const loadedUavs = Array.isArray(parsed.uavs) && parsed.uavs.length > 0
+            ? parsed.uavs.filter(u => !violatesExclusionPolicy(u))
+            : JSON.parse(JSON.stringify(INITIAL_UAVS));
+          state.uavs = loadedUavs.length > 0 ? loadedUavs : JSON.parse(JSON.stringify(INITIAL_UAVS));
+          state.checklist = Array.isArray(parsed.checklist) ? parsed.checklist : JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
+          state.memo = typeof parsed.memo === 'string' ? parsed.memo : INITIAL_MEMO;
+        } else {
+          state.uavs = JSON.parse(JSON.stringify(INITIAL_UAVS));
+          state.checklist = JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
+          state.memo = INITIAL_MEMO;
+          saveAppState();
+        }
+      } catch (e) {
+        state.uavs = JSON.parse(JSON.stringify(INITIAL_UAVS));
+        state.checklist = JSON.parse(JSON.stringify(INITIAL_CHECKLIST));
+        state.memo = INITIAL_MEMO;
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          uavs: state.uavs,
+          checklist: state.checklist,
+          memo: state.memo
+        }));
+      } catch (e) {
+        showToast('로컬 저장소 저장 중 오류가 발생했습니다.', 'error');
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `toast-msg ${type === 'success' ? 'toast-success' : type === 'error' ? 'toast-error' : ''}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. GLOBAL REGION SWITCHER, DYNAMIC DROPDOWNS & TAB NAVIGATION
+    // -------------------------------------------------------------------------
+    function selectGlobalRegion(region) {
+      state.globalRegion = region;
+
+      ['ALL', '남중국해', '유럽', '중동'].forEach(r => {
+        const btn = document.getElementById(`pill-${r}`);
+        if (!btn) return;
+        if (r === region) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+
+      document.getElementById('filter-region').value = region;
+      populateDynamicFilters();
+      updateKpis();
+      renderPureSvgCharts();
+      renderDatabase();
+      runSimulator();
+    }
+
+    function onFilterRegionSelect() {
+      selectGlobalRegion(document.getElementById('filter-region').value);
+    }
+
+    function populateDynamicFilters() {
+      const scoped = state.globalRegion === 'ALL'
+        ? state.uavs
+        : state.uavs.filter(u => u.region === state.globalRegion);
+
+      const cSel = document.getElementById('filter-country');
+      const prevC = cSel.value;
+      const countries = [...new Set(scoped.map(u => u.country))];
+      cSel.innerHTML = `<option value="ALL">전체 국가 (${countries.length}개국)</option>` +
+        countries.map(c => `<option value="${c}">${c}</option>`).join('');
+      if (countries.includes(prevC)) cSel.value = prevC;
+
+      const oSel = document.getElementById('filter-oem');
+      const prevO = oSel.value;
+      const oems = [...new Set(scoped.map(u => u.manufacturer))].sort();
+      oSel.innerHTML = `<option value="ALL">전체 제조사 (${oems.length}개사)</option>` +
+        oems.map(o => `<option value="${o}">${o}</option>`).join('');
+      if (oems.includes(prevO)) oSel.value = prevO;
+    }
+
+    function switchTab(tabNum) {
+      state.activeTab = tabNum;
+      [1, 2, 3, 4].forEach(n => {
+        const panel = document.getElementById(`tab-panel-${n}`);
+        const btn = document.getElementById(`tab-btn-${n}`);
+        if (!panel || !btn) return;
+        if (n === tabNum) {
+          panel.classList.remove('hidden');
+          btn.classList.add('active');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('active');
+        }
+      });
+      if (tabNum === 2) runSimulator();
+      if (tabNum === 3) runSubSimulator();
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. BADGE HELPERS
+    // -------------------------------------------------------------------------
+    function getRegionBadge(region) {
+      if (region === '남중국해') return `<span class="badge badge-scs">남중국해</span>`;
+      if (region === '유럽') return `<span class="badge badge-eu">유럽</span>`;
+      return `<span class="badge badge-me">중동</span>`;
+    }
+
+    function getClassBadge(cls) {
+      if (cls === 'MALE급') return `<span class="badge badge-male">MALE급</span>`;
+      if (cls === '중형·전술급') return `<span class="badge badge-tactical">중형·전술급</span>`;
+      return `<span class="badge badge-mini">소형·미니급</span>`;
+    }
+
+    function getFitBadge(fit) {
+      if (fit === '최상') return `<span class="badge badge-fit-prime">적합도: 최상</span>`;
+      if (fit === '양호') return `<span class="badge badge-fit-viable">적합도: 양호</span>`;
+      return `<span class="badge badge-fit-limited">적합도: 제한적</span>`;
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. KPI CARDS & PURE INLINE SVG CHARTS
+    // -------------------------------------------------------------------------
+    function updateKpis() {
+      const scoped = state.globalRegion === 'ALL'
+        ? state.uavs
+        : state.uavs.filter(u => u.region === state.globalRegion);
+
+      const countries = new Set(scoped.map(u => u.country)).size;
+      const models = scoped.length;
+      const oems = new Set(scoped.map(u => u.manufacturer)).size;
+      const fleet = scoped.reduce((s, u) => s + (Number(u.fleetCount) || 0), 0);
+      const maleCount = scoped.filter(u => u.uavClass === 'MALE급').length;
+      const malePct = models === 0 ? 0 : Math.round((maleCount / models) * 100);
+
+      const fitTargets = scoped.filter(u => u.fit === '최상' || u.fit === '양호');
+      const fitUnits = fitTargets.reduce((s, u) => s + (Number(u.fleetCount) || 0), 0);
+
+      const regionLabels = {
+        'ALL': '전체 3대 권역',
+        '남중국해': '남중국해',
+        '유럽': '유럽',
+        '중동': '중동'
+      };
+
+      document.getElementById('kpi-countries').textContent = `${countries}개국`;
+      document.getElementById('kpi-region-tag').textContent = regionLabels[state.globalRegion];
+      document.getElementById('kpi-models').textContent = `${models}종`;
+      document.getElementById('kpi-oems').textContent = `${oems}개 OEM`;
+      document.getElementById('kpi-fleet').textContent = `${fleet}기`;
+      document.getElementById('kpi-male-pct').textContent = `MALE ${malePct}%`;
+      document.getElementById('kpi-fit-models').textContent = `${fitTargets.length}종`;
+      document.getElementById('kpi-fit-units').textContent = `유효 ${fitUnits}기`;
+    }
+
+    function renderPureSvgCharts() {
+      const scoped = state.globalRegion === 'ALL'
+        ? state.uavs
+        : state.uavs.filter(u => u.region === state.globalRegion);
+
+      document.getElementById('chart-country-tag').textContent =
+        state.globalRegion === 'ALL' ? '3대 권역 통합' : `${state.globalRegion} 권역`;
+
+      // 1) Country Distribution Horizontal SVG Bar Chart (Top 9)
+      const countryMap = {};
+      scoped.forEach(u => {
+        if (!countryMap[u.country]) {
+          countryMap[u.country] = { country: u.country, count: 0, region: u.region };
+        }
+        countryMap[u.country].count += 1;
+      });
+      const sortedCountries = Object.values(countryMap).sort((a, b) => b.count - a.count).slice(0, 9);
+      const maxVal = Math.max(1, ...sortedCountries.map(c => c.count));
+      const barColor = (r) => r === '남중국해' ? '#38BDF8' : r === '유럽' ? '#818CF8' : '#F59E0B';
+
+      const barRowsHtml = sortedCountries.map((item, idx) => {
+        const y = idx * 20;
+        const barW = Math.max(8, Math.round((item.count / maxVal) * 180));
+        const shortName = item.country.length > 10 ? item.country.slice(0, 9) + '…' : item.country;
+        return `
+          <g transform="translate(0, ${y})">
+            <text x="0" y="11" fill="#CBD5E1" font-size="10.5">${shortName}</text>
+            <rect x="92" y="2" width="180" height="10" rx="5" fill="#080D1A" stroke="#1F2937" />
+            <rect x="92" y="2" width="${barW}" height="10" rx="5" fill="${barColor(item.region)}" />
+            <text x="278" y="11" fill="#F8FAFC" font-size="10.5" font-weight="700" font-family="monospace">${item.count}종</text>
+          </g>
+        `;
+      }).join('');
+
+      const svgHeight = Math.max(150, sortedCountries.length * 20 + 18);
+      document.getElementById('chart-country-svg').innerHTML = `
+        <div style="width:100%;">
+          <svg viewBox="0 0 315 ${svgHeight}" style="width:100%; height:auto; display:block;" role="img" aria-label="국가별 무인기 분포 바 차트">
+            ${barRowsHtml}
+          </svg>
+          <div style="display:flex; gap:12px; margin-top:6px; font-size:10px; color:#94A3B8; justify-content:flex-end;">
+            <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#38BDF8;margin-right:4px;"></i>남중국해</span>
+            <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#818CF8;margin-right:4px;"></i>유럽</span>
+            <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#F59E0B;margin-right:4px;"></i>중동</span>
+          </div>
+        </div>
+      `;
+
+      // Helper for Pure Inline SVG Donut Chart
+      function buildDonutSvg(segments, totalLabel) {
+        const total = segments.reduce((s, seg) => s + seg.value, 0) || 1;
+        const radius = 50;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+
+        const circles = segments.map(seg => {
+          const dash = (seg.value / total) * circumference;
+          const circle = `
+            <circle cx="66" cy="66" r="${radius}" fill="transparent"
+              stroke="${seg.color}" stroke-width="17"
+              stroke-dasharray="${dash} ${circumference - dash}"
+              stroke-dashoffset="${-offset}"
+              transform="rotate(-90 66 66)" />
+          `;
+          offset += dash;
+          return circle;
+        }).join('');
+
+        const legendHtml = segments.map(seg => {
+          const pct = Math.round((seg.value / total) * 100);
+          return `
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:11px; margin-bottom:7px;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <span style="width:9px; height:9px; border-radius:2px; background:${seg.color}; display:inline-block;"></span>
+                <span style="color:#CBD5E1;">${seg.label}</span>
+              </div>
+              <span style="font-family:var(--font-mono); font-weight:700; color:#F8FAFC;">${seg.value}종 (${pct}%)</span>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%;">
+            <svg width="132" height="132" viewBox="0 0 132 132" style="flex-shrink:0;" role="img" aria-label="${totalLabel} 도넛 차트">
+              <circle cx="66" cy="66" r="${radius}" fill="transparent" stroke="#1F2937" stroke-width="17" />
+              ${circles}
+              <text x="66" y="63" text-anchor="middle" fill="#F8FAFC" font-size="15" font-weight="800" font-family="monospace">${scoped.length}종</text>
+              <text x="66" y="79" text-anchor="middle" fill="#94A3B8" font-size="9.5">${totalLabel}</text>
+            </svg>
+            <div style="flex:1;">${legendHtml}</div>
+          </div>
+        `;
+      }
+
+      // 2) Size / Tier Donut Chart
+      const classSegments = [
+        { label: 'MALE급', value: scoped.filter(u => u.uavClass === 'MALE급').length, color: '#A855F7' },
+        { label: '중형·전술급', value: scoped.filter(u => u.uavClass === '중형·전술급').length, color: '#38BDF8' },
+        { label: '소형·미니급', value: scoped.filter(u => u.uavClass === '소형·미니급').length, color: '#10B981' }
+      ];
+      document.getElementById('chart-class-svg').innerHTML = buildDonutSvg(classSegments, '체급 비중');
+
+      // 3) Retrofit Suitability Breakdown Donut Chart
+      const fitSegments = [
+        { label: '최상 (Prime)', value: scoped.filter(u => u.fit === '최상').length, color: '#10B981' },
+        { label: '양호 (Viable)', value: scoped.filter(u => u.fit === '양호').length, color: '#F59E0B' },
+        { label: '제한적', value: scoped.filter(u => u.fit === '제한적').length, color: '#64748B' }
+      ];
+      document.getElementById('chart-fit-svg').innerHTML = buildDonutSvg(fitSegments, '개조적합도');
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. TAB 1: DATABASE FILTERING & 3 VIEW MODES
+    // -------------------------------------------------------------------------
+    function setViewMode(mode) {
+      state.viewMode = mode;
+      ['card', 'table', 'oem'].forEach(m => {
+        const btn = document.getElementById(`view-btn-${m}`);
+        if (m === mode) btn.classList.add('active');
+        else btn.classList.remove('active');
+      });
+      renderDatabase();
+    }
+
+    function resetAllFilters() {
+      document.getElementById('filter-country').value = 'ALL';
+      document.getElementById('filter-class').value = 'ALL';
+      document.getElementById('filter-oem').value = 'ALL';
+      document.getElementById('filter-fit').value = 'ALL';
+      document.getElementById('sort-by').value = 'fit-desc';
+      document.getElementById('search-input').value = '';
+      selectGlobalRegion('ALL');
+    }
+
+    function getFilteredUavs() {
+      const fRegion = document.getElementById('filter-region').value;
+      const fCountry = document.getElementById('filter-country').value;
+      const fClass = document.getElementById('filter-class').value;
+      const fOem = document.getElementById('filter-oem').value;
+      const fFit = document.getElementById('filter-fit').value;
+      const sortBy = document.getElementById('sort-by').value;
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+
+      let list = state.uavs.filter(u => {
+        if (violatesExclusionPolicy(u)) return false;
+        if (fRegion !== 'ALL' && u.region !== fRegion) return false;
+        if (fCountry !== 'ALL' && u.country !== fCountry) return false;
+        if (fClass !== 'ALL' && u.uavClass !== fClass) return false;
+        if (fOem !== 'ALL' && u.manufacturer !== fOem) return false;
+        if (fFit !== 'ALL' && u.fit !== fFit) return false;
+        if (q) {
+          const blob = `${u.region} ${u.country} ${u.model} ${u.manufacturer} ${u.origin} ${u.uavClass} ${u.wingspan} ${u.sensors} ${u.retrofitNotes}`.toLowerCase();
+          if (!blob.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const fitScore = { '최상': 3, '양호': 2, '제한적': 1 };
+      list.sort((a, b) => {
+        if (sortBy === 'fit-desc') return (fitScore[b.fit] - fitScore[a.fit]) || (b.payloadKg - a.payloadKg);
+        if (sortBy === 'payload-desc') return b.payloadKg - a.payloadKg;
+        if (sortBy === 'fleet-desc') return b.fleetCount - a.fleetCount;
+        if (sortBy === 'model-asc') return a.model.localeCompare(b.model, 'en');
+        return 0;
+      });
+
+      return list;
+    }
+
+    function renderDatabase() {
+      const list = getFilteredUavs();
+      document.getElementById('db-count-badge').textContent = `${list.length}건 표시`;
+      const target = document.getElementById('db-render-target');
+
+      if (list.length === 0) {
+        target.innerHTML = `
+          <div class="panel-box" style="text-align:center; padding:44px 20px; margin-top:16px;">
+            <p style="font-size:14px; font-weight:700; color:var(--text-secondary);">선택된 필터 조건에 부합하는 무인기 플랫폼이 없습니다.</p>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:6px;">필터 초기화를 클릭하거나 '+ 신규 무인기 추가' 버튼으로 기종을 등록하세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (state.viewMode === 'card') {
+        const cards = list.map(u => `
+          <article class="uav-card" onclick="openDetailModal('${u.id}')">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:10px;">
+                <div style="display:flex; flex-wrap:wrap; gap:5px;">
+                  ${getRegionBadge(u.region)}
+                  <span class="badge badge-country">${u.country}</span>
+                  ${getClassBadge(u.uavClass)}
+                </div>
+                <div style="display:flex; gap:4px; flex-shrink:0;" onclick="event.stopPropagation()">
+                  <button type="button" class="btn" style="padding:4px 8px; min-height:26px; font-size:11px;" onclick="openEditModal('${u.id}')">수정</button>
+                  <button type="button" class="btn btn-danger" style="padding:4px 8px; min-height:26px; font-size:11px;" onclick="deleteUavRecord('${u.id}')">삭제</button>
+                </div>
+              </div>
+
+              <h3 style="font-size:16px; font-weight:800; color:#FFFFFF;">${u.model}</h3>
+              <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">${u.manufacturer} (${u.origin})</p>
+              <p style="font-size:11px; font-family:var(--font-mono); color:#64748B; margin-top:3px;">${u.wingspan} / MTOW ${u.mtowKg.toLocaleString()}kg / ${u.altitude}</p>
+
+              <div class="spec-mini-grid">
+                <div class="spec-mini-cell">
+                  <span class="spec-mini-lbl">최대 탑재중량</span>
+                  <span class="spec-mini-val" style="color:var(--accent-sky);">${u.payloadKg} kg</span>
+                </div>
+                <div class="spec-mini-cell">
+                  <span class="spec-mini-lbl">최대 체공시간</span>
+                  <span class="spec-mini-val">${u.enduranceHr} hr</span>
+                </div>
+                <div class="spec-mini-cell">
+                  <span class="spec-mini-lbl">추정 보유대수</span>
+                  <span class="spec-mini-val" style="color:#A5B4FC;">${u.fleetCount} 기</span>
+                </div>
+              </div>
+
+              <div style="margin-bottom:10px;">
+                <span style="font-size:11px; font-weight:700; color:var(--text-muted); display:block; margin-bottom:2px;">기존 탑재장비</span>
+                <p style="font-size:12px; color:var(--text-secondary);">${u.sensors}</p>
+              </div>
+            </div>
+
+            <div style="padding-top:10px; border-top:1px solid var(--border-subtle);">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+                <span style="font-size:11px; color:var(--text-muted);">ES Pod 개조적합도</span>
+                ${getFitBadge(u.fit)}
+              </div>
+              <div class="note-box">${u.retrofitNotes}</div>
+            </div>
+          </article>
+        `).join('');
+
+        target.innerHTML = `<div class="uav-cards-grid">${cards}</div>`;
+      } else if (state.viewMode === 'table') {
+        const rows = list.map(u => `
+          <tr style="cursor:pointer;" onclick="openDetailModal('${u.id}')">
+            <td>
+              <div style="display:flex; flex-direction:column; gap:4px; align-items:flex-start;">
+                ${getRegionBadge(u.region)}
+                <strong style="color:#FFFFFF;">${u.country}</strong>
+              </div>
+            </td>
+            <td>
+              <strong style="color:#FFFFFF; font-size:13px;">${u.model}</strong>
+              <div style="font-size:11px; color:var(--text-muted);">${u.manufacturer} (${u.origin})</div>
+            </td>
+            <td>
+              ${getClassBadge(u.uavClass)}
+              <div style="font-size:10px; font-family:var(--font-mono); color:#64748B; margin-top:3px;">${u.wingspan} / ${u.mtowKg}kg / ${u.altitude}</div>
+            </td>
+            <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent-sky); white-space:nowrap;">${u.payloadKg} kg</td>
+            <td style="font-family:var(--font-mono); white-space:nowrap;">${u.enduranceHr} hr</td>
+            <td style="font-family:var(--font-mono); color:#A5B4FC; white-space:nowrap;">${u.fleetCount} 기</td>
+            <td>${getFitBadge(u.fit)}</td>
+            <td style="max-width:290px; color:var(--text-muted); line-height:1.4;">${u.retrofitNotes}</td>
+            <td style="white-space:nowrap;" onclick="event.stopPropagation()">
+              <button type="button" class="btn" style="padding:4px 8px; min-height:26px; font-size:11px;" onclick="openEditModal('${u.id}')">수정</button>
+              <button type="button" class="btn btn-danger" style="padding:4px 8px; min-height:26px; font-size:11px;" onclick="deleteUavRecord('${u.id}')">삭제</button>
+            </td>
+          </tr>
+        `).join('');
+
+        target.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>권역 / 국가</th>
+                  <th>기체명 / 제조사</th>
+                  <th>체급 / 크기 · 고도</th>
+                  <th>최대 탑재중량</th>
+                  <th>체공시간</th>
+                  <th>보유대수</th>
+                  <th>개조적합도</th>
+                  <th>ES Pod 개조장착 분석</th>
+                  <th>관리</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      } else {
+        // OEM Grouped Accordion View
+        const oemMap = {};
+        list.forEach(u => {
+          if (!oemMap[u.manufacturer]) {
+            oemMap[u.manufacturer] = {
+              manufacturer: u.manufacturer,
+              origin: u.origin,
+              items: [],
+              totalFleet: 0,
+              regions: new Set()
+            };
+          }
+          oemMap[u.manufacturer].items.push(u);
+          oemMap[u.manufacturer].totalFleet += Number(u.fleetCount) || 0;
+          oemMap[u.manufacturer].regions.add(u.region);
+        });
+
+        const sortedOems = Object.values(oemMap).sort((a, b) => b.totalFleet - a.totalFleet);
+        const totalFleetAll = list.reduce((s, u) => s + (Number(u.fleetCount) || 0), 0) || 1;
+
+        const oemHtml = sortedOems.map(g => {
+          const sharePct = Math.round((g.totalFleet / totalFleetAll) * 100);
+          const rows = g.items.map(item => `
+            <div class="oem-item-row" onclick="openDetailModal('${item.id}')">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+                ${getRegionBadge(item.region)}
+                <span class="badge badge-country">${item.country}</span>
+                <strong style="color:#FFFFFF; font-size:13px;">${item.model}</strong>
+                ${getClassBadge(item.uavClass)}
+              </div>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span style="font-family:var(--font-mono); font-size:11px; color:var(--accent-sky);">탑재 ${item.payloadKg}kg</span>
+                <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-secondary);">${item.fleetCount}기</span>
+                ${getFitBadge(item.fit)}
+              </div>
+            </div>
+          `).join('');
+
+          return `
+            <details open class="oem-card">
+              <summary>
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <strong style="font-size:15px; color:#FFFFFF;">▾ ${g.manufacturer}</strong>
+                    <span class="badge badge-country">${g.origin}</span>
+                  </div>
+                  <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">전개 권역: ${[...g.regions].join(' · ')}</p>
+                </div>
+                <div style="text-align:right; font-family:var(--font-mono);">
+                  <strong style="font-size:13px; color:var(--accent-sky); display:block;">${g.items.length}종 / 총 ${g.totalFleet}기</strong>
+                  <span style="font-size:11px; color:var(--text-muted);">조회 기체 비중 ${sharePct}%</span>
+                </div>
+              </summary>
+              <div>${rows}</div>
+            </details>
+          `;
+        }).join('');
+
+        target.innerHTML = `<div class="oem-grid">${oemHtml}</div>`;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 8. DETAIL MODAL (SWAP-C BUDGET VS RETROFIT MARGIN) & CRUD MODAL
+    // -------------------------------------------------------------------------
+    function openDetailModal(id) {
+      const u = state.uavs.find(item => item.id === id);
+      if (!u) return;
+
+      const availPayload = Math.round(u.payloadKg * 0.45);
+      const body = document.getElementById('detail-modal-body');
+      body.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; padding-bottom:12px; border-bottom:1px solid var(--border-subtle);">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+              ${getRegionBadge(u.region)}
+              <span class="badge badge-country">${u.country}</span>
+              ${getClassBadge(u.uavClass)}
+              ${getFitBadge(u.fit)}
+            </div>
+            <h3 style="font-size:20px; font-weight:800; color:#FFFFFF;">${u.model}</h3>
+            <p style="font-size:12px; color:var(--text-muted); margin-top:2px;">제조사: ${u.manufacturer} (${u.origin}) &bull; ${u.wingspan} &bull; MTOW ${u.mtowKg.toLocaleString()} kg</p>
+          </div>
+          <button type="button" class="btn" style="padding:4px 9px; min-height:30px;" onclick="closeDetailModal()">✕</button>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin:14px 0; text-align:center;">
+          <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:9px; padding:10px;">
+            <span style="font-size:10px; color:var(--text-muted); display:block;">최대 탑재중량</span>
+            <strong style="font-family:var(--font-mono); font-size:15px; color:var(--accent-sky);">${u.payloadKg} kg</strong>
+          </div>
+          <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:9px; padding:10px;">
+            <span style="font-size:10px; color:var(--text-muted); display:block;">운용고도</span>
+            <strong style="font-family:var(--font-mono); font-size:12px; color:#FFFFFF;">${u.altitude}</strong>
+          </div>
+          <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:9px; padding:10px;">
+            <span style="font-size:10px; color:var(--text-muted); display:block;">최대 체공시간</span>
+            <strong style="font-family:var(--font-mono); font-size:15px; color:#FFFFFF;">${u.enduranceHr} hr</strong>
+          </div>
+          <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:9px; padding:10px;">
+            <span style="font-size:10px; color:var(--text-muted); display:block;">추정 보유대수</span>
+            <strong style="font-family:var(--font-mono); font-size:15px; color:#A5B4FC;">${u.fleetCount} 기</strong>
+          </div>
+        </div>
+
+        <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px; padding:12px; margin-bottom:12px;">
+          <span style="font-size:11px; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:4px;">기존 탑재장비 및 운용 맥락</span>
+          <p style="font-size:12px; color:var(--text-muted);">${u.sensors}</p>
+        </div>
+
+        <div style="background:var(--bg-input); border:1px solid rgba(56, 189, 248, 0.35); border-radius:10px; padding:13px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px; margin-bottom:6px;">
+            <strong style="font-size:12px; color:var(--accent-sky);">SWaP-C 예산 대비 개조 여유 마진 및 분석</strong>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--accent-emerald);">추정 추가가용 하중 ~${availPayload}kg / 가용전력 ~${u.availPowerW}W</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-secondary); line-height:1.55;">${u.retrofitNotes}</p>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:16px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+          <button type="button" class="btn" onclick="closeDetailModal(); openEditModal('${u.id}')">✎ 제원·분석 수정</button>
+          <button type="button" class="btn btn-primary" onclick="closeDetailModal()">닫기</button>
+        </div>
+      `;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function openEditModal(id = null) {
+      const form = document.getElementById('uav-form');
+      form.reset();
+      const title = document.getElementById('edit-modal-title');
+
+      if (id) {
+        const u = state.uavs.find(item => item.id === id);
+        if (!u) return;
+        title.textContent = `기체 정보 수정 - ${u.model}`;
+        document.getElementById('f-id').value = u.id;
+        document.getElementById('f-region').value = u.region;
+        document.getElementById('f-country').value = u.country;
+        document.getElementById('f-model').value = u.model;
+        document.getElementById('f-manufacturer').value = u.manufacturer;
+        document.getElementById('f-origin').value = u.origin;
+        document.getElementById('f-class').value = u.uavClass;
+        document.getElementById('f-wingspan').value = u.wingspan;
+        document.getElementById('f-mtow').value = u.mtowKg;
+        document.getElementById('f-payload').value = u.payloadKg;
+        document.getElementById('f-altitude').value = u.altitude;
+        document.getElementById('f-endurance').value = u.enduranceHr;
+        document.getElementById('f-fleet').value = u.fleetCount;
+        document.getElementById('f-power').value = u.availPowerW;
+        document.getElementById('f-fit').value = u.fit;
+        document.getElementById('f-sensors').value = u.sensors;
+        document.getElementById('f-retrofit').value = u.retrofitNotes;
+      } else {
+        title.textContent = '신규 무인기(UAV) 기체 등록';
+        document.getElementById('f-id').value = '';
+        if (state.globalRegion !== 'ALL') {
+          document.getElementById('f-region').value = state.globalRegion;
+        }
+      }
+
+      document.getElementById('edit-modal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('edit-modal').classList.add('hidden');
+    }
+
+    function saveUavRecord(event) {
+      event.preventDefault();
+      const id = document.getElementById('f-id').value;
+      const record = {
+        id: id || `uav-${Date.now()}`,
+        region: document.getElementById('f-region').value,
+        country: document.getElementById('f-country').value.trim(),
+        model: document.getElementById('f-model').value.trim(),
+        manufacturer: document.getElementById('f-manufacturer').value.trim(),
+        origin: document.getElementById('f-origin').value.trim(),
+        uavClass: document.getElementById('f-class').value,
+        wingspan: document.getElementById('f-wingspan').value.trim(),
+        mtowKg: Number(document.getElementById('f-mtow').value),
+        payloadKg: Number(document.getElementById('f-payload').value),
+        altitude: document.getElementById('f-altitude').value.trim(),
+        enduranceHr: Number(document.getElementById('f-endurance').value),
+        fleetCount: Number(document.getElementById('f-fleet').value),
+        availPowerW: Number(document.getElementById('f-power').value),
+        fit: document.getElementById('f-fit').value,
+        sensors: document.getElementById('f-sensors').value.trim(),
+        retrofitNotes: document.getElementById('f-retrofit').value.trim()
+      };
+
+      if (violatesExclusionPolicy(record)) {
+        showToast('정책 필터 차단: 중국, 중국산 플랫폼 및 대만(ROC) 기체는 등록할 수 없습니다.', 'error');
+        return;
+      }
+
+      if (id) {
+        const idx = state.uavs.findIndex(u => u.id === id);
+        if (idx !== -1) state.uavs[idx] = record;
+        showToast(`'${record.model}' 기체 정보가 수정되었습니다.`, 'success');
+      } else {
+        state.uavs.unshift(record);
+        showToast(`신규 기체 '${record.model}'이(가) 등록되었습니다.`, 'success');
+      }
+
+      saveAppState();
+      closeEditModal();
+      populateDynamicFilters();
+      updateKpis();
+      renderPureSvgCharts();
+      renderDatabase();
+      runSimulator();
+    }
+
+    function deleteUavRecord(id) {
+      const target = state.uavs.find(u => u.id === id);
+      if (!target) return;
+      state.uavs = state.uavs.filter(u => u.id !== id);
+      saveAppState();
+      populateDynamicFilters();
+      updateKpis();
+      renderPureSvgCharts();
+      renderDatabase();
+      runSimulator();
+      showToast(`'${target.model}' 항목이 삭제되었습니다.`, 'info');
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. TAB 2: SWaP-C + SUBSCRIPTION COMBINED LTV SIMULATOR
+    // -------------------------------------------------------------------------
+    function resetSimulator() {
+      document.getElementById('sim-weight').value = 28;
+      document.getElementById('sim-power').value = 320;
+      document.getElementById('sim-freq').value = '2-18GHz';
+      document.getElementById('sim-price').value = 1.5;
+      document.getElementById('sim-sub-rate').value = 75;
+      document.getElementById('sim-sub-fee').value = 180;
+      document.getElementById('sim-itar').checked = true;
+      runSimulator();
+    }
+
+    function runSimulator() {
+      const weightKg = Number(document.getElementById('sim-weight').value);
+      const powerW = Number(document.getElementById('sim-power').value);
+      const freqBand = document.getElementById('sim-freq').value;
+      const priceM = Number(document.getElementById('sim-price').value);
+      const subAttachRate = Number(document.getElementById('sim-sub-rate').value) / 100;
+      const subFeeK = Number(document.getElementById('sim-sub-fee').value);
+      const subFeeM = subFeeK / 1000;
+      const isItarFree = document.getElementById('sim-itar').checked;
+
+      document.getElementById('sim-weight-val').textContent = weightKg;
+      document.getElementById('sim-power-val').textContent = powerW;
+      document.getElementById('sim-price-val').textContent = priceM.toFixed(1);
+      document.getElementById('sim-sub-rate-val').textContent = Math.round(subAttachRate * 100);
+      document.getElementById('sim-sub-fee-val').textContent = subFeeK;
+
+      const allCompat = [];
+      state.uavs.forEach(u => {
+        if (violatesExclusionPolicy(u)) return;
+        const maxExtraPayload = u.payloadKg * 0.45;
+        const maxExtraPower = u.availPowerW;
+
+        if (weightKg <= maxExtraPayload && powerW <= maxExtraPower) {
+          let capture = 0.45;
+          if (u.fit === '최상') capture = 0.68;
+          if (u.fit === '제한적') capture = 0.12;
+
+          if (!isItarFree && (u.region === '중동' || u.origin === '튀르키예' || u.country === '베트남' || u.country === '인도네시아')) {
+            capture *= 0.25;
+          }
+
+          if (priceM > 2.4 && u.uavClass !== 'MALE급') {
+            capture *= 0.40;
+          } else if (priceM <= 1.4) {
+            capture = Math.min(0.85, capture * 1.12);
+          }
+
+          if (freqBand === '0.5-40GHz' && u.uavClass === 'MALE급') {
+            capture = Math.min(0.90, capture * 1.15);
+          }
+
+          const samUnits = Math.max(1, Math.round(u.fleetCount * capture));
+          const samRev = samUnits * priceM;
+          const samSub5Y = samUnits * subAttachRate * subFeeM * 5;
+          const totalSamLtv = samRev + samSub5Y;
+
+          allCompat.push({
+            ...u,
+            samUnits,
+            samRev,
+            samSub5Y,
+            totalSamLtv
+          });
+        }
+      });
+
+      const scopedCompat = state.globalRegion === 'ALL'
+        ? allCompat
+        : allCompat.filter(u => u.region === state.globalRegion);
+
+      scopedCompat.sort((a, b) => b.totalSamLtv - a.totalSamLtv);
+
+      const compatModels = scopedCompat.length;
+      const compatUnits = scopedCompat.reduce((s, u) => s + u.fleetCount, 0);
+      const tam = compatUnits * priceM;
+      const sam = scopedCompat.reduce((s, u) => s + u.samRev, 0);
+      const somRate = 0.30;
+      const som = sam * somRate;
+      const somUnits = Math.round(scopedCompat.reduce((s, u) => s + u.samUnits, 0) * somRate);
+
+      const annualSubSom = somUnits * subAttachRate * subFeeM;
+      const fiveYearSubSom = annualSubSom * 5;
+      const totalLtvSom = som + fiveYearSubSom;
+      const subSharePct = totalLtvSom > 0 ? Math.round((fiveYearSubSom / totalLtvSom) * 100) : 0;
+
+      document.getElementById('sim-out-compat').textContent = `${compatModels}종 / ${compatUnits}기`;
+      document.getElementById('sim-out-scope').textContent = state.globalRegion === 'ALL' ? '전체 3대 권역 기준' : `${state.globalRegion} 권역 기준`;
+      document.getElementById('sim-out-tam').textContent = `$${tam.toFixed(1)}M`;
+      document.getElementById('sim-out-sam').textContent = `$${sam.toFixed(1)}M`;
+      document.getElementById('sim-out-som').textContent = `$${som.toFixed(1)}M`;
+      document.getElementById('sim-out-som-units').textContent = `목표 점유 30% (~${somUnits}대)`;
+      document.getElementById('sim-out-sub5y').textContent = `$${fiveYearSubSom.toFixed(1)}M`;
+      document.getElementById('sim-out-arr').textContent = `연간 ARR $${annualSubSom.toFixed(1)}M`;
+      document.getElementById('sim-out-ltv').textContent = `$${totalLtvSom.toFixed(1)}M`;
+      document.getElementById('sim-out-ltv-ratio').textContent = `구독 수익 비중 ${subSharePct}%`;
+
+      // Sync Top KPIs (#5 HW SAM & #6 5Y Subscription SOM)
+      document.getElementById('kpi-sam').textContent = `$${sam.toFixed(1)}M`;
+      document.getElementById('kpi-som').textContent = `SOM $${som.toFixed(1)}M`;
+      document.getElementById('kpi-sub-5y').textContent = `$${fiveYearSubSom.toFixed(1)}M`;
+      document.getElementById('kpi-sub-arr').textContent = `연 $${annualSubSom.toFixed(1)}M`;
+
+      // Render 3-Theater Revenue Split Pure Inline SVG Chart
+      const theaters = [
+        { name: '남중국해 (SCS)', key: '남중국해', color: '#38BDF8' },
+        { name: '유럽 (EUROPE)', key: '유럽', color: '#818CF8' },
+        { name: '중동 (MENA)', key: '중동', color: '#F59E0B' }
+      ];
+      const theaterTotals = theaters.map(t => ({
+        ...t,
+        val: allCompat.filter(u => u.region === t.key).reduce((s, u) => s + u.totalSamLtv, 0)
+      }));
+      const totalAllSam = theaterTotals.reduce((s, t) => s + t.val, 0) || 1;
+      const maxTheaterVal = Math.max(1, ...theaterTotals.map(t => t.val));
+
+      const regionSvgRows = theaterTotals.map((t, idx) => {
+        const y = idx * 24;
+        const barW = Math.max(6, Math.round((t.val / maxTheaterVal) * 240));
+        const pct = Math.round((t.val / totalAllSam) * 100);
+        return `
+          <g transform="translate(0, ${y})">
+            <text x="0" y="13" fill="#CBD5E1" font-size="11" font-weight="600">${t.name}</text>
+            <rect x="115" y="4" width="240" height="11" rx="5.5" fill="#111827" stroke="#1F2937" />
+            <rect x="115" y="4" width="${barW}" height="11" rx="5.5" fill="${t.color}" />
+            <text x="362" y="13" fill="#F8FAFC" font-size="10.5" font-weight="700" font-family="monospace">$${t.val.toFixed(1)}M (${pct}%)</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('sim-region-svg').innerHTML = `
+        <svg viewBox="0 0 455 72" style="width:100%; height:auto; display:block;" role="img" aria-label="권역별 HW 및 5년 구독 매출 비중 차트">
+          ${regionSvgRows}
+        </svg>
+      `;
+
+      // Render Top 6 Target Platforms
+      const top6El = document.getElementById('sim-top6-list');
+      if (scopedCompat.length === 0) {
+        top6El.innerHTML = `
+          <div style="grid-column:span 2; padding:14px; text-align:center; font-size:12px; color:#FDA4AF; background:rgba(159,18,57,0.2); border:1px solid rgba(244,63,94,0.35); border-radius:8px;">
+            설정하신 중량(${weightKg}kg) 또는 소비전력(${powerW}W)이 선택 권역 플랫폼의 추가 탑재 한계를 초과했습니다. 슬라이더 값을 낮춰 호환 기체를 확인하세요.
+          </div>
+        `;
+        return;
+      }
+
+      const top6 = scopedCompat.slice(0, 6);
+      top6El.innerHTML = top6.map((u, idx) => `
+        <div class="top6-item" onclick="openDetailModal('${u.id}')">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+            <div style="display:flex; align-items:center; gap:5px; overflow:hidden;">
+              <span style="font-family:var(--font-mono); font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px; background:var(--accent-sky-dim); color:var(--accent-sky);">#${idx + 1}</span>
+              ${getRegionBadge(u.region)}
+              <strong style="font-size:12px; color:#FFFFFF; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${u.model}</strong>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:11px; font-weight:800; color:var(--accent-emerald);">$${u.totalSamLtv.toFixed(1)}M</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
+            <span>${u.country} · SAM ${u.samUnits}대</span>
+            <span style="font-family:var(--font-mono); color:#D8B4FE;">HW $${u.samRev.toFixed(1)}M + 구독 $${u.samSub5Y.toFixed(1)}M</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // -------------------------------------------------------------------------
+    // 10. TAB 3: 5-YEAR SUBSCRIPTION ARR & GROSS MARGIN SIMULATOR
+    // -------------------------------------------------------------------------
+    function resetSubSimulator() {
+      document.getElementById('sub-fleet').value = 40;
+      document.getElementById('sub-add').value = 25;
+      document.getElementById('sub-pro-mix').value = 65;
+      document.getElementById('sub-ndr').value = 112;
+      runSubSimulator();
+    }
+
+    function runSubSimulator() {
+      const initFleet = Number(document.getElementById('sub-fleet').value);
+      const annualAdd = Number(document.getElementById('sub-add').value);
+      const proMix = Number(document.getElementById('sub-pro-mix').value) / 100;
+      const ndr = Number(document.getElementById('sub-ndr').value) / 100;
+
+      document.getElementById('sub-fleet-val').textContent = initFleet;
+      document.getElementById('sub-add-val').textContent = annualAdd;
+      document.getElementById('sub-pro-mix-val').textContent = Math.round(proMix * 100);
+      document.getElementById('sub-ndr-val').textContent = Math.round(ndr * 100);
+
+      const blendedArpuK = Math.round((1 - proMix) * 100 + proMix * 290);
+      const blendedArpuM = blendedArpuK / 1000;
+
+      const years = [];
+      let prevArr = 0;
+      let activeFleet = 0;
+      let cumRev = 0;
+
+      for (let y = 1; y <= 5; y++) {
+        if (y === 1) {
+          activeFleet = initFleet;
+          prevArr = activeFleet * blendedArpuM;
+        } else {
+          activeFleet += annualAdd;
+          prevArr = (prevArr * ndr) + (annualAdd * blendedArpuM);
+        }
+        cumRev += prevArr;
+        years.push({
+          year: `Y${y}`,
+          fleet: activeFleet,
+          arr: prevArr,
+          subGp: prevArr * 0.78,
+          hwEquivGp: prevArr * 0.28
+        });
+      }
+
+      const y1Arr = years[0].arr;
+      const y5Arr = years[4].arr;
+      const y5Fleet = years[4].fleet;
+      const cumGp = cumRev * 0.78;
+
+      document.getElementById('sub-out-y1').textContent = `$${y1Arr.toFixed(1)}M`;
+      document.getElementById('sub-out-arpu').textContent = `평균 ARPU $${blendedArpuK}K`;
+      document.getElementById('sub-out-y5').textContent = `$${y5Arr.toFixed(1)}M`;
+      document.getElementById('sub-out-y5-fleet').textContent = `누적 활성 ${y5Fleet}대`;
+      document.getElementById('sub-out-cum').textContent = `$${cumRev.toFixed(1)}M`;
+      document.getElementById('sub-out-gp').textContent = `$${cumGp.toFixed(1)}M`;
+
+      const maxVal = Math.max(1, y5Arr);
+      const colsHtml = years.map((item, idx) => {
+        const x = 22 + idx * 88;
+        const arrH = Math.max(6, Math.round((item.arr / maxVal) * 110));
+        const subGpH = Math.max(4, Math.round((item.subGp / maxVal) * 110));
+        const hwGpH = Math.max(3, Math.round((item.hwEquivGp / maxVal) * 110));
+        const baseY = 132;
+
+        return `
+          <g transform="translate(${x}, 0)">
+            <text x="27" y="14" text-anchor="middle" fill="#E879F9" font-size="10" font-weight="700" font-family="monospace">$${item.arr.toFixed(1)}M</text>
+            <rect x="4" y="${baseY - arrH}" width="15" height="${arrH}" rx="3" fill="#A855F7" />
+            <rect x="21" y="${baseY - subGpH}" width="15" height="${subGpH}" rx="3" fill="#10B981" />
+            <rect x="38" y="${baseY - hwGpH}" width="15" height="${hwGpH}" rx="3" fill="#38BDF8" />
+            <text x="28" y="148" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">${item.year} (${item.fleet}대)</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('sub-arr-svg').innerHTML = `
+        <svg viewBox="0 0 465 158" style="width:100%; height:auto; display:block;" role="img" aria-label="5개년 ARR 및 총이익률 비교 차트">
+          <line x1="16" y1="132" x2="455" y2="132" stroke="#334155" stroke-width="1" />
+          ${colsHtml}
+        </svg>
+        <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:flex-end; font-size:10px; color:var(--text-muted); margin-top:4px;">
+          <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#A855F7;margin-right:4px;"></i>연간 구독 ARR</span>
+          <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#10B981;margin-right:4px;"></i>구독 매출총이익 (~78%)</span>
+          <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#38BDF8;margin-right:4px;"></i>동일 매출 대비 HW 마진 (~28%)</span>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // 11. TAB 4: BRIEFINGS, CHECKLIST & MEMO
+    // -------------------------------------------------------------------------
+    function renderBriefings() {
+      const target = document.getElementById('briefing-cards-target');
+      target.innerHTML = THEATER_BRIEFINGS.map(b => `
+        <article class="panel-box" style="border-color:${b.borderColor}; display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
+              <h3 style="font-size:15px; font-weight:800; color:#FFFFFF;">${b.theater}</h3>
+              <span class="badge ${b.badgeClass}">${b.badge}</span>
+            </div>
+
+            <div style="background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:8px; padding:10px; margin-bottom:10px;">
+              <span style="font-size:11px; font-weight:700; color:var(--accent-amber); display:block; margin-bottom:3px;">전장 위협 환경 및 핵심 작전 소요</span>
+              <p style="font-size:12px; color:var(--text-secondary); line-height:1.5;">${b.threatEnv}</p>
+            </div>
+
+            <div style="margin-bottom:10px;">
+              <span style="font-size:11px; font-weight:700; color:var(--accent-sky); display:block; margin-bottom:2px;">주력 타겟 플랫폼 (비중국·비대만)</span>
+              <p style="font-size:12px; color:#FFFFFF; font-weight:600;">${b.keyPlatforms}</p>
+            </div>
+
+            <div>
+              <span style="font-size:11px; font-weight:700; color:var(--accent-emerald); display:block; margin-bottom:4px;">ES Pod + 신호분석 구독 세일즈 소구점</span>
+              <ul style="font-size:12px; color:var(--text-muted); padding-left:16px; display:flex; flex-direction:column; gap:5px; line-height:1.45;">
+                ${b.salesPoints.map(pt => `<li>${pt}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderChecklist() {
+      const target = document.getElementById('chk-list-target');
+      const total = state.checklist.length;
+      const done = state.checklist.filter(c => c.done).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+
+      document.getElementById('chk-progress-txt').textContent = `${done}/${total} (${pct}%)`;
+      document.getElementById('chk-progress-bar').style.width = `${pct}%`;
+
+      target.innerHTML = state.checklist.map(item => `
+        <div class="chk-item ${item.done ? 'done' : ''}">
+          <label style="display:flex; align-items:flex-start; gap:9px; cursor:pointer; flex:1;">
+            <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklistItem('${item.id}')" style="margin-top:3px; width:15px; height:15px; accent-color:var(--accent-emerald);" />
+            <div style="font-size:12px;">
+              <span class="badge badge-country" style="font-size:10px; padding:1px 6px; margin-right:5px;">${item.tag}</span>
+              <span style="${item.done ? 'text-decoration:line-through; color:#64748B;' : 'color:#E2E8F0;'}">${item.text}</span>
+            </div>
+          </label>
+          <button type="button" class="btn btn-danger" style="padding:2px 7px; min-height:24px; font-size:10px;" onclick="removeChecklistItem('${item.id}')">✕</button>
+        </div>
+      `).join('');
+
+      document.getElementById('strategy-memo').value = state.memo;
+    }
+
+    function toggleChecklistItem(id) {
+      const item = state.checklist.find(c => c.id === id);
+      if (item) {
+        item.done = !item.done;
+        saveAppState();
+        renderChecklist();
+      }
+    }
+
+    function addChecklistItem(event) {
+      event.preventDefault();
+      const input = document.getElementById('new-chk-input');
+      const text = input.value.trim();
+      if (!text) return;
+      state.checklist.push({
+        id: `c-${Date.now()}`,
+        tag: '실무추가',
+        text,
+        done: false
+      });
+      input.value = '';
+      saveAppState();
+      renderChecklist();
+      showToast('체크리스트 항목이 추가되었습니다.', 'success');
+    }
+
+    function removeChecklistItem(id) {
+      state.checklist = state.checklist.filter(c => c.id !== id);
+      saveAppState();
+      renderChecklist();
+    }
+
+    function saveMemo() {
+      state.memo = document.getElementById('strategy-memo').value;
+      saveAppState();
+      document.getElementById('memo-saved-badge').textContent = 'SAVED ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function copyMemo() {
+      const el = document.getElementById('strategy-memo');
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast('전략 메모가 클립보드에 복사되었습니다.', 'success');
+      } catch (err) {
+        showToast('클립보드 복사에 실패했습니다.', 'error');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 12. HIGH-BUYABILITY ES POD OPTIMAL SPEC GENERATOR
+    // -------------------------------------------------------------------------
+    let latestGeneratedSpec = null;
+
+    function openSpecGeneratorModal() {
+      const theaterSel = document.getElementById('sg-theater');
+      theaterSel.value = state.globalRegion || 'ALL';
+      document.getElementById('sg-track').value = 'AUTO';
+      document.getElementById('spec-gen-modal').classList.remove('hidden');
+      generateOptimalPodSpec(false);
+    }
+
+    function closeSpecGeneratorModal() {
+      document.getElementById('spec-gen-modal').classList.add('hidden');
+    }
+
+    function generateOptimalPodSpec(notify = true) {
+      const theater = document.getElementById('sg-theater').value;
+      const trackSelection = document.getElementById('sg-track').value;
+      const driver = document.getElementById('sg-driver').value;
+
+      const scopedUavs = (theater === 'ALL'
+        ? state.uavs
+        : state.uavs.filter(u => u.region === theater)
+      ).filter(u => !violatesExclusionPolicy(u) && (u.fit === '최상' || u.fit === '양호'));
+
+      const maleUnits = scopedUavs.filter(u => u.uavClass === 'MALE급').reduce((s, u) => s + u.fleetCount, 0);
+      const tacticalUnits = scopedUavs.filter(u => u.uavClass !== 'MALE급').reduce((s, u) => s + u.fleetCount, 0);
+
+      let resolvedTrack = trackSelection;
+      if (trackSelection === 'AUTO') {
+        if (theater === '남중국해') resolvedTrack = 'TYPE_L';
+        else if (theater === '중동') resolvedTrack = 'TYPE_M';
+        else resolvedTrack = 'TWO_TRACK';
+      }
+
+      const profiles = {
+        TYPE_L: {
+          code: 'TYPE_L',
+          title: 'Type-L: 전술급 주력 ES Pod (경량 볼륨형)',
+          badge: '전술급 15kg 목표 · 대량 볼륨 공략',
+          weightTarget: '12 ~ 18 kg (목표 15 kg)',
+          simWeight: 15,
+          powerTarget: '120 ~ 220 W (28V DC, 목표 180 W)',
+          simPower: 180,
+          dimensions: '길이 105 cm × 직경 20 cm (14인치 NATO STANAG 3726 러그)',
+          freqTarget: '0.5 ~ 18 GHz (X/S/C/Ku 밴드 해상·화력통제 레이더)',
+          simFreq: '2-18GHz',
+          dfAccuracy: '2° ~ 5° RMS (위상·진폭 비교식 DF)',
+          cooling: '수동 공랭식 (Ram-Air Cooling, 기체 액체냉각 개조 불필요)',
+          edgeAi: '20 TOPS급 저전력 엣지 NPU (미지 펄스 실시간 분류)',
+          hwPriceTarget: '$0.65M ~ $0.95M (목표 단가 $0.85M)',
+          simPrice: 0.85,
+          subArpuK: 140,
+          subTierLabel: 'Essential ~ Pro AI ($120K~$180K/년)',
+          targetExamples: 'Hermes 450, Bayraktar TB2, ScanEagle/Integrator, Luna NG, PD-2, Camcopter S-100'
+        },
+        TYPE_M: {
+          code: 'TYPE_M',
+          title: 'Type-M: MALE급 고성능 ES/ELINT Pod (전략 고부가형)',
+          badge: 'MALE급 45kg 목표 · 고부가 전략형',
+          weightTarget: '35 ~ 55 kg (목표 45 kg)',
+          simWeight: 45,
+          powerTarget: '350 ~ 550 W (28V DC, 목표 450 W)',
+          simPower: 450,
+          dimensions: '길이 185 cm × 직경 31 cm (MIL-STD-1760 / BRU-14/A 파일런)',
+          freqTarget: '0.1 ~ 40 GHz (전대역 COMINT + 밀리미터파 ELINT 동시수신)',
+          simFreq: '0.5-40GHz',
+          dfAccuracy: '1° ~ 2° RMS (다채널 위상 간섭계 + 다중기체 TDOA)',
+          cooling: '공랭 + 내부 히트파이프 자립 냉각 (기체 배관 무개조)',
+          edgeAi: '85 TOPS급 고성능 엣지 GPU/FPGA (LPI·SEI 실시간 식별)',
+          hwPriceTarget: '$1.60M ~ $2.40M (목표 단가 $1.90M)',
+          simPrice: 1.9,
+          subArpuK: 260,
+          subTierLabel: 'Pro AI ~ Enterprise ($220K~$380K/년)',
+          targetExamples: 'MQ-9A/B, Hermes 900, Heron TP, Anka-S, Akıncı, Reach-S, Falco Xplorer, Eurodrone'
+        },
+        TWO_TRACK: {
+          code: 'TWO_TRACK',
+          title: 'Two-Track 통합 포트폴리오 (Type-L 15kg + Type-M 45kg 병행)',
+          badge: '전술기·MALE기 전 플랫폼 커버리지 85%+',
+          weightTarget: 'Type-L: 15kg (12~18kg) / Type-M: 45kg (35~55kg)',
+          simWeight: 28,
+          powerTarget: 'Type-L: 180W / Type-M: 450W (시뮬레이터 혼합 기준 320W)',
+          simPower: 320,
+          dimensions: '14인치 STANAG 3726 & MIL-STD-1760 표준 듀얼 러그 호환',
+          freqTarget: 'Type-L: 0.5~18 GHz / Type-M: 0.1~40 GHz 광대역',
+          simFreq: '0.5-40GHz',
+          dfAccuracy: 'Type-L: 2°~5° RMS / Type-M: 1°~2° RMS (편대 TDOA 연동)',
+          cooling: '전 라인업 기체 배관 무개조 자립 공랭·히트파이프 방식',
+          edgeAi: '공통 MOSA/SOSA 기반 20~85 TOPS 모듈형 엣지 AI 코어',
+          hwPriceTarget: 'Type-L: $0.85M / Type-M: $1.90M (통합 평균 $1.40M)',
+          simPrice: 1.4,
+          subArpuK: 200,
+          subTierLabel: 'Essential($100K) · Pro AI($220K) · Enterprise($380K)',
+          targetExamples: 'TB2, Hermes 450/900, Anka-S, Akıncı, Reach-S, MQ-9B, Falco Xplorer, SIRTAP'
+        }
+      };
+
+      const spec = profiles[resolvedTrack];
+
+      const theaterGuidance = {
+        ALL: {
+          label: '전체 3대 권역 (남중국해 · 유럽 · 중동)',
+          focus: '전술기 대량 볼륨(Type-L)과 MALE기 고부가 전략(Type-M)을 병행하고, 비미국산 100% ITAR-Free 부품과 구독형 EMSO-as-a-Service를 결합하여 전 권역 수주율 극대화'
+        },
+        남중국해: {
+          label: '남중국해 (필리핀 · 인도네시아 · 말레이시아 · 베트남 · 싱가포르 · 브루나이)',
+          focus: '열대 해상 염무(Salt Fog) 내구성, X/S밴드 해상수색·함대공 레이더 탐지, 암흑선박 특정방사체 식별(SEI) 월간 EOB 구독 및 현지 절충교역(PT DI 등) 패키지가 핵심'
+        },
+        유럽: {
+          label: '유럽 (폴란드 · 루마니아 · 영국 · 프랑스 · 독일 · 이탈리아 · 그리스 · 우크라이나 · 스페인)',
+          focus: 'NATO SOSA/MOSA 및 STANAG 4586/7085 표준 준수, 저피탐(LPI) 방공레이더 포착, 다수 무인기 편대 TDOA 정밀 위치산출 및 주간 AI 신호식별 OTA 구독 강조'
+        },
+        중동: {
+          label: '중동 (사우디아라비아 · UAE · 카타르 · 쿠웨이트 · 바레인 · 오만 · 요르단)',
+          focus: '100% ITAR-Free 수출 자유도, 사막 고온(+55°C) 운용성, 대드론·순항미사일 조기경보 및 EDGE(Reach-S)·Intra(Karayel-SU) 현지 조립·주권 클라우드 구독 결합'
+        }
+      }[theater];
+
+      const matchingUavs = scopedUavs.filter(u => {
+        const maxExtraKg = u.payloadKg * 0.45;
+        return spec.simWeight <= maxExtraKg && spec.simPower <= u.availPowerW;
+      }).sort((a, b) => b.fleetCount - a.fleetCount);
+
+      const compatModelsCount = matchingUavs.length;
+      const compatFleetCount = matchingUavs.reduce((s, u) => s + u.fleetCount, 0);
+      const estSamUnits = matchingUavs.reduce((s, u) => s + Math.max(1, Math.round(u.fleetCount * (u.fit === '최상' ? 0.68 : 0.45))), 0);
+      const estHwSamM = estSamUnits * spec.simPrice;
+      const estSub5ySomM = (estSamUnits * 0.30) * 0.80 * (spec.subArpuK / 1000) * 5;
+
+      const driverLabels = {
+        ITAR_FREE: '100% ITAR-Free 수출통제 자유도 최우선',
+        PLUG_PLAY: '기체 FCC 무개조 Plug-and-Play 감항최적화',
+        SUB_LTV: '신호분석 구독(EMSO-as-a-Service) LTV 극대화',
+        NATO_SOSA: 'NATO SOSA / MOSA 개방형 표준 준수'
+      };
+
+      latestGeneratedSpec = {
+        generatedAt: new Date().toISOString(),
+        theater,
+        theaterLabel: theaterGuidance.label,
+        track: resolvedTrack,
+        driver,
+        driverLabel: driverLabels[driver],
+        spec,
+        compatModelsCount,
+        compatFleetCount,
+        estSamUnits,
+        estHwSamM,
+        estSub5ySomM,
+        topPlatforms: matchingUavs.slice(0, 6).map(u => `${u.country} ${u.model}(${u.fleetCount}기)`).join(', ')
+      };
+
+      const nonFuncPillars = [
+        {
+          id: 'ITAR_FREE',
+          num: '01',
+          title: '100% ITAR-Free 인증',
+          desc: '비미국산 GaN RF·ADC·FPGA 소자 구성으로 제3국 재수출 승인 지연(1~2년) 원천 차단'
+        },
+        {
+          id: 'PLUG_PLAY',
+          num: '02',
+          title: '기체 무개조 Plug & Play',
+          desc: '28V DC + 이더넷/1553B 연결, 내장 GPS/INS·자체 링크로 기체 FCC 수정 및 감항 재인증 회피'
+        },
+        {
+          id: 'NATO_SOSA',
+          num: '03',
+          title: 'MOSA / SOSA 개방형 표준',
+          desc: '3U VPX/SFF 기반 하드웨어·알고리즘 분리로 SW 업데이트만으로 신규 레이더 위협 대응'
+        },
+        {
+          id: 'SUB_LTV',
+          num: '04',
+          title: '신호분석 구독(ARR) 연동',
+          desc: `월간 EOB·주간 AI OTA·폐쇄망 HSM 토큰 기반 연 $${spec.subArpuK}K 구독으로 O&M 예산 연계`
+        },
+        {
+          id: 'MIL_STD',
+          num: '05',
+          title: 'MIL-STD-810H / 461G',
+          desc: '열대 염무·고고도 저온(-40°C~+55°C) 내환경 및 무인기 자체 데이터링크 EMI 간섭 차단 검증'
+        }
+      ];
+
+      document.getElementById('sg-output-container').innerHTML = `
+        <div style="background:var(--bg-input); border:1px solid rgba(56,189,248,0.35); border-radius:12px; padding:14px; margin-bottom:12px;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+            <div>
+              <span class="badge badge-scs" style="margin-right:6px;">추천 스펙 프로파일</span>
+              <strong style="font-size:15px; color:#FFFFFF;">${spec.title}</strong>
+            </div>
+            <span class="badge badge-fit-prime">${spec.badge}</span>
+          </div>
+          <p style="font-size:12px; color:var(--text-secondary); line-height:1.5;">
+            <strong style="color:var(--accent-sky);">권역 맞춤 전략 (${theaterGuidance.label}):</strong> ${theaterGuidance.focus}
+          </p>
+
+          <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:12px;">
+            <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:8px; padding:9px;">
+              <span style="font-size:10px; color:var(--text-muted); display:block;">권역 내 호환 플랫폼</span>
+              <strong style="font-family:var(--font-mono); font-size:14px; color:var(--accent-sky);">${compatModelsCount}종 / ${compatFleetCount}기</strong>
+            </div>
+            <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:8px; padding:9px;">
+              <span style="font-size:10px; color:var(--text-muted); display:block;">유효 개조 수요 (SAM)</span>
+              <strong style="font-family:var(--font-mono); font-size:14px; color:var(--accent-emerald);">약 ${estSamUnits}대 ($${estHwSamM.toFixed(1)}M)</strong>
+            </div>
+            <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:8px; padding:9px;">
+              <span style="font-size:10px; color:var(--text-muted); display:block;">5년 누적 구독 SOM (80% 채택)</span>
+              <strong style="font-family:var(--font-mono); font-size:14px; color:#E879F9;">$${estSub5ySomM.toFixed(1)}M</strong>
+            </div>
+            <div style="background:var(--bg-surface); border:1px solid var(--border-subtle); border-radius:8px; padding:9px;">
+              <span style="font-size:10px; color:var(--text-muted); display:block;">전술기 vs MALE기 분포</span>
+              <strong style="font-family:var(--font-mono); font-size:12px; color:#FCD34D;">전술 ${tacticalUnits}기 / MALE ${maleUnits}기</strong>
+            </div>
+          </div>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:8px;">
+            <strong style="color:#CBD5E1;">우선 매칭 대상 기체:</strong> ${latestGeneratedSpec.topPlatforms || '조건 부합 플랫폼 탐색'}
+          </p>
+        </div>
+
+        <div class="table-wrap" style="margin-top:0; margin-bottom:12px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:24%;">핵심 규격 항목</th>
+                <th style="width:44%;">고구매력 최적 목표 스펙 (Target Spec)</th>
+                <th style="width:32%;">구매 성사 및 기술 근거</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="font-weight:700; color:#FFFFFF;">중량 (Weight)</td>
+                <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent-sky);">${spec.weightTarget}</td>
+                <td>기존 EO/IR 짐벌과 동시 탑재 시 체공시간 손실 15% 이내 유지</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#FFFFFF;">소비 전력 (Power)</td>
+                <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent-sky);">${spec.powerTarget}</td>
+                <td>기체 발전기·배선 개조 없이 예비 전원 버스 직결 구동</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#FFFFFF;">외형 · 장착 인터페이스</td>
+                <td style="font-family:var(--font-mono); color:#E2E8F0;">${spec.dimensions}</td>
+                <td>NATO 표준 14인치 러그 및 MIL-STD-1760 파일런 무개조 장착</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#FFFFFF;">주파수 커버리지</td>
+                <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent-emerald);">${spec.freqTarget}</td>
+                <td>해상수색·지대공 화력관제 레이더 및 전술 C2/SATCOM 신호 포착</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#FFFFFF;">방향탐지 (DF) 정확도</td>
+                <td style="font-family:var(--font-mono); color:#E2E8F0;">${spec.dfAccuracy}</td>
+                <td>단독 방위선(LOB) 산출 및 다중기체 편대 TDOA 정밀 위치측정</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#FFFFFF;">냉각 · 환경 방식</td>
+                <td>${spec.cooling}</td>
+                <td>항공기 감항인증 지연 주원인인 기체 액체냉각 배관 개조 배제</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#FFFFFF;">온보드 엣지 AI 연산</td>
+                <td style="font-family:var(--font-mono); color:#D8B4FE;">${spec.edgeAi}</td>
+                <td>재밍·통신두절 환경에서도 미지(Unknown) 펄스 실시간 자동 식별</td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; color:#FFFFFF;">목표 납품 단가 &amp; 구독료</td>
+                <td style="font-family:var(--font-mono); font-weight:700; color:var(--accent-amber);">${spec.hwPriceTarget} / 구독 ${spec.subTierLabel}</td>
+                <td>서방 대형 방산업체 대비 30~40% 원가 우위 + 고마진(78%) ARR 확보</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <span style="font-size:12px; font-weight:800; color:#FFFFFF; display:block;">실제 해외 국방부·OEM 구매 결정을 좌우하는 5대 필수 비기능·사업 스펙</span>
+          <div class="spec-nonfunc-grid">
+            ${nonFuncPillars.map(p => `
+              <div class="spec-pillar-card ${p.id === driver ? 'highlighted' : ''}">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                  <span style="font-family:var(--font-mono); font-weight:800; color:var(--accent-sky);">PILLAR ${p.num}</span>
+                  ${p.id === driver ? '<span class="badge badge-scs" style="font-size:9px; padding:1px 5px;">최우선 적용</span>' : ''}
+                </div>
+                <strong style="color:#FFFFFF; display:block; margin-bottom:4px; font-size:11.5px;">${p.title}</strong>
+                <p style="color:var(--text-muted); line-height:1.45;">${p.desc}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      if (notify) {
+        showToast(`'${spec.title}' 최적 스펙이 산출되었습니다.`, 'success');
+      }
+    }
+
+    function applyGeneratedSpecToSimulator() {
+      if (!latestGeneratedSpec) generateOptimalPodSpec(false);
+      const s = latestGeneratedSpec.spec;
+
+      if (latestGeneratedSpec.theater !== state.globalRegion) {
+        selectGlobalRegion(latestGeneratedSpec.theater);
+      }
+
+      document.getElementById('sim-weight').value = s.simWeight;
+      document.getElementById('sim-power').value = s.simPower;
+      document.getElementById('sim-freq').value = s.simFreq;
+      document.getElementById('sim-price').value = s.simPrice;
+      document.getElementById('sim-sub-rate').value = 80;
+      document.getElementById('sim-sub-fee').value = s.subArpuK;
+      document.getElementById('sim-itar').checked = true;
+
+      closeSpecGeneratorModal();
+      switchTab(2);
+      runSimulator();
+      showToast(`최적 스펙(${s.simWeight}kg / ${s.simPower}W / $${s.simPrice}M / 구독 $${s.subArpuK}K)이 시뮬레이터에 반영되었습니다.`, 'success');
+    }
+
+    function formatSpecSummaryText() {
+      if (!latestGeneratedSpec) generateOptimalPodSpec(false);
+      const g = latestGeneratedSpec;
+      const s = g.spec;
+      return [
+        `[고구매력 ES Pod 최적 목표 스펙 및 사업 제안 요약 (SRD Baseline)]`,
+        `- 생성 일시: ${new Date().toLocaleString('ko-KR')}`,
+        `- 대상 작전 권역: ${g.theaterLabel} (중국·중국산 및 대만 기체 100% 배제)`,
+        `- 추천 포드 트랙: ${s.title}`,
+        `- 최우선 최적화 기준: ${g.driverLabel}`,
+        ``,
+        `1. 핵심 하드웨어 및 SWaP-C 목표 제원`,
+        `  * 중량(Weight): ${s.weightTarget}`,
+        `  * 소비전력(Power): ${s.powerTarget}`,
+        `  * 외형/인터페이스: ${s.dimensions}`,
+        `  * 주파수 커버리지: ${s.freqTarget}`,
+        `  * 방향탐지(DF) 정확도: ${s.dfAccuracy}`,
+        `  * 냉각 방식: ${s.cooling}`,
+        `  * 온보드 엣지 AI: ${s.edgeAi}`,
+        `  * 목표 납품 단가 & 구독: ${s.hwPriceTarget} / ${s.subTierLabel}`,
+        ``,
+        `2. 5대 필수 비기능·사업 요건`,
+        `  (1) 100% ITAR-Free 비미국산 RF·FPGA 소자 구성 (제3국 수출통제 자유도 확보)`,
+        `  (2) 기체 FCC 무개조 Plug & Play (28V DC + 이더넷/1553B + 내장 GPS/INS·자체 링크)`,
+        `  (3) MOSA / SOSA 개방형 아키텍처 (3U VPX/SFF 기반 SW 단독 업그레이드)`,
+        `  (4) 신호분석 역량 구독 서비스(EMSO-as-a-Service) 분리 과금 및 폐쇄망 HSM 토큰 지원`,
+        `  (5) MIL-STD-810H(열대 염무·저온) 및 MIL-STD-461G(EMI 적합성) 인증 구비`,
+        ``,
+        `3. 권역 시장성 산출 요약`,
+        `  * 권역 내 호환 플랫폼: ${g.compatModelsCount}종 / ${g.compatFleetCount}기 (${g.topPlatforms})`,
+        `  * 추정 유효 개조 수요(SAM): 약 ${g.estSamUnits}대 ($${g.estHwSamM.toFixed(1)}M)`,
+        `  * 5년 누적 신호분석 구독 SOM(채택률 80% 가정): $${g.estSub5ySomM.toFixed(1)}M`
+      ].join('\n');
+    }
+
+    function copyGeneratedSpecSrd() {
+      const text = formatSpecSummaryText();
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.opacity = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('고구매력 ES Pod 스펙 제안서(SRD 요약)가 클립보드에 복사되었습니다.', 'success');
+      } catch (e) {
+        showToast('클립보드 복사에 실패했습니다.', 'error');
+      }
+      document.body.removeChild(tempArea);
+    }
+
+    function downloadGeneratedSpecFile() {
+      const text = formatSpecSummaryText();
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `es_pod_optimal_spec_${latestGeneratedSpec.track.toLowerCase()}_${new Date().toISOString().slice(0, 10)}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('ES Pod 최적 스펙 시트(.txt)가 다운로드되었습니다.', 'success');
+    }
+
+    function appendGeneratedSpecToMemo() {
+      const summary = formatSpecSummaryText();
+      state.memo = (state.memo ? state.memo + '\n\n========================================\n' : '') + summary;
+      saveAppState();
+      renderChecklist();
+      showToast('생성된 최적 스펙이 [4. 권역별 작전 브리핑 & BD 체크리스트] 전략 메모장에 저장되었습니다.', 'success');
+    }
+
+    // -------------------------------------------------------------------------
+    // 13. JSON EXPORT / IMPORT & CUSTOM CONFIRMATION RESET
+    // -------------------------------------------------------------------------
+    function exportJsonBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        policy: 'STRICT_NON_CHINA_NON_TAIWAN',
+        uavs: state.uavs,
+        checklist: state.checklist,
+        memo: state.memo
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `tri_theater_uav_es_pod_intel_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON 백업 파일이 다운로드되었습니다.', 'success');
+    }
+
+    function importJsonBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.uavs)) throw new Error('Invalid format');
+          const cleanUavs = parsed.uavs.filter(u => !violatesExclusionPolicy(u));
+          const blockedCount = parsed.uavs.length - cleanUavs.length;
+
+          state.uavs = cleanUavs;
+          if (Array.isArray(parsed.checklist)) state.checklist = parsed.checklist;
+          if (typeof parsed.memo === 'string') state.memo = parsed.memo;
+
+          saveAppState();
+          populateDynamicFilters();
+          updateKpis();
+          renderPureSvgCharts();
+          renderDatabase();
+          runSimulator();
+          renderChecklist();
+
+          if (blockedCount > 0) {
+            showToast(`복원 완료 (정책 위반 중국·대만 기체 ${blockedCount}건 자동 차단됨).`, 'info');
+          } else {
+            showToast('JSON 백업 데이터가 성공적으로 복원되었습니다.', 'success');
+          }
+        } catch (err) {
+          showToast('유효하지 않은 JSON 백업 파일입니다.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-modal').classList.add('hidden');
+    }
+
+    function confirmFullReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      closeResetModal();
+      loadAppState();
+      resetAllFilters();
+      resetSimulator();
+      resetSubSimulator();
+      renderChecklist();
+      showToast('기본 비중국·비대만 44종 기준으로 초기화되었습니다.', 'info');
+    }
+
+    // -------------------------------------------------------------------------
+    // 14. INITIALIZATION
+    // -------------------------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      populateDynamicFilters();
+      updateKpis();
+      renderPureSvgCharts();
+      renderDatabase();
+      runSimulator();
+      runSubSimulator();
+      renderBriefings();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
